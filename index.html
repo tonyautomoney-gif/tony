@@ -12,7 +12,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 .p{position:absolute;border-radius:14px;border:1px solid rgba(150,210,255,.6);background:-webkit-linear-gradient(top,rgba(50,120,240,.5),rgba(8,36,140,.72));background:linear-gradient(to bottom,rgba(50,120,240,.5),rgba(8,36,140,.72));-webkit-box-shadow:0 0 10px rgba(80,170,255,.4);box-shadow:0 0 10px rgba(80,170,255,.4);text-align:center}
 .ti{position:absolute;left:14px;top:8px;font-size:19px;font-weight:bold}
 #hl{position:absolute;left:12px;top:3px;font-size:24px;font-weight:bold;line-height:28px}
-#hr{position:absolute;right:12px;top:8px;font-size:15px}
+#hr{position:absolute;right:12px;top:6px;font-size:15px}
+#testwx{margin-left:7px;padding:5px 9px;border:1px solid rgba(255,255,255,.75);border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:bold;-webkit-appearance:none;appearance:none}
 #clk{left:3px;top:34px;width:424px;height:424px}
 #cs{position:absolute;left:4px;top:4px}
 #wm{left:430px;top:34px;width:190px;height:424px}
@@ -50,7 +51,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 </style></head><body>
 <div id="app">
 <div id="hl">📍 Hà Nội</div>
-<div id="hr">📅 <span id="hd"></span> &nbsp;&nbsp; 🔄 Cập nhật: <span id="upd">--:--</span></div>
+<div id="hr">📅 <span id="hd"></span> &nbsp;&nbsp; 🔄 Cập nhật: <span id="upd">--:--</span> <button id="testwx" type="button">Kiểm tra</button></div>
 
 <div class="p" id="wm"><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu">💧 Độ ẩm <b id="hu">--</b>%</div></div>
 
@@ -156,6 +157,43 @@ $("pv").onclick=function(){mv(-1)};$("nx").onclick=function(){mv(1)};
 function wx(c){if(c===0)return["☀️","Trời quang"];if(c===1)return["🌤","Ít mây"];if(c===2)return["⛅","Có mây"];if(c===3)return["☁️","Nhiều mây"];if(c<50)return["🌫","Sương mù"];if(c<60)return["🌦","Mưa phùn"];if(c<70)return["🌧","Có mưa"];if(c<80)return["🌨","Tuyết"];if(c<90)return["🌦","Mưa rào"];return["⛈","Giông bão"]}
 function get(u,cb){var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}cb(d)}};x.send()}
 function R(v){return Math.round(v)}
+/* ===== Kiểm tra kết nối dành cho iPad đời cũ ===== */
+function checkWeather(){
+  var result={forecast:false,air:false},done=0;
+  function finish(){
+    done++;
+    if(done<2)return;
+    var msg="KIỂM TRA KẾT NỐI\n\n"+
+      "Dự báo thời tiết: "+(result.forecast?"THÀNH CÔNG":"THẤT BẠI")+"\n"+
+      "Chất lượng không khí AQI: "+(result.air?"THÀNH CÔNG":"THẤT BẠI")+"\n\n"+
+      (result.forecast?"Cloudflare đã trả dữ liệu thời tiết.":"iPad chưa lấy được dữ liệu dự báo từ Cloudflare.")+"\n"+
+      (result.air?"AQI đã kết nối.":"AQI chưa kết nối.");
+    alert(msg);
+  }
+  function probe(url,key){
+    var x=new XMLHttpRequest(),ended=false;
+    function end(ok){if(ended)return;ended=true;result[key]=ok;finish()}
+    try{
+      x.open("GET",url,true);x.timeout=15000;
+      x.onreadystatechange=function(){
+        if(x.readyState===4){
+          var d=null;
+          if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}
+          end(!!(d&&(key==="forecast"?d.current:d.current&&typeof d.current.us_aqi!=="undefined")));
+        }
+      };
+      x.onerror=function(){end(false)};
+      x.ontimeout=function(){end(false)};
+      x.send();
+    }catch(e){end(false)}
+  }
+  $("testwx").disabled=true;$("testwx").textContent="Đang kiểm tra";
+  probe(W,"forecast");probe(A,"air");
+  var oldFinish=finish;
+  /* restore button after both probes */
+  var timer=setInterval(function(){if(done>=2){clearInterval(timer);$("testwx").disabled=false;$("testwx").textContent="Kiểm tra"}},250);
+}
+$("testwx").onclick=checkWeather;
 function load(){
 get(W,function(d){
 if(!d||!d.current){$("upd").textContent="lỗi mạng";return}
