@@ -159,39 +159,38 @@ function get(u,cb){var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=200
 function R(v){return Math.round(v)}
 /* ===== Kiểm tra kết nối dành cho iPad đời cũ ===== */
 function checkWeather(){
-  var result={forecast:false,air:false},done=0;
+  var result={forecast:"Đang kiểm tra",air:"Đang kiểm tra"},done=0;
   function finish(){
     done++;
     if(done<2)return;
-    var msg="KIỂM TRA KẾT NỐI\n\n"+
-      "Dự báo thời tiết: "+(result.forecast?"THÀNH CÔNG":"THẤT BẠI")+"\n"+
-      "Chất lượng không khí AQI: "+(result.air?"THÀNH CÔNG":"THẤT BẠI")+"\n\n"+
-      (result.forecast?"Cloudflare đã trả dữ liệu thời tiết.":"iPad chưa lấy được dữ liệu dự báo từ Cloudflare.")+"\n"+
-      (result.air?"AQI đã kết nối.":"AQI chưa kết nối.");
+    var msg="KẾT QUẢ KIỂM TRA iPAD\\n\\n"+
+      "Dự báo: "+result.forecast+"\\n"+
+      "AQI: "+result.air+"\\n\\n"+
+      "Nếu cả hai báo NETWORK ERROR hoặc TIMEOUT, iPad đang không kết nối được tới Cloudflare. Nếu có HTTP 5xx, máy chủ đang gặp lỗi.";
     alert(msg);
+    $("testwx").disabled=false;$("testwx").textContent="Kiểm tra";
   }
   function probe(url,key){
     var x=new XMLHttpRequest(),ended=false;
-    function end(ok){if(ended)return;ended=true;result[key]=ok;finish()}
+    function end(value){if(ended)return;ended=true;result[key]=value;finish()}
     try{
-      x.open("GET",url,true);x.timeout=15000;
+      x.open("GET",url,true);x.timeout=20000;
       x.onreadystatechange=function(){
         if(x.readyState===4){
-          var d=null;
-          if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}
-          end(!!(d&&(key==="forecast"?d.current:d.current&&typeof d.current.us_aqi!=="undefined")));
+          if(x.status===200){
+            try{var d=JSON.parse(x.responseText);end(d&&d.current?"KẾT NỐI OK":"HTTP 200, DỮ LIỆU KHÔNG ĐÚNG");}
+            catch(e){end("HTTP 200, JSON LỖI");}
+          }else if(x.status){end("HTTP "+x.status);}
         }
       };
-      x.onerror=function(){end(false)};
-      x.ontimeout=function(){end(false)};
+      x.onerror=function(){end("NETWORK ERROR (lỗi kết nối/HTTPS/CORS)")};
+      x.ontimeout=function(){end("TIMEOUT (quá 20 giây)")};
+      x.onabort=function(){end("ABORTED")};
       x.send();
-    }catch(e){end(false)}
+    }catch(e){end("JAVASCRIPT ERROR")}
   }
   $("testwx").disabled=true;$("testwx").textContent="Đang kiểm tra";
   probe(W,"forecast");probe(A,"air");
-  var oldFinish=finish;
-  /* restore button after both probes */
-  var timer=setInterval(function(){if(done>=2){clearInterval(timer);$("testwx").disabled=false;$("testwx").textContent="Kiểm tra"}},250);
 }
 $("testwx").onclick=checkWeather;
 function load(){
