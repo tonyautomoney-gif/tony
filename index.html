@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hà Nội">
+<title>Hà Nội Dashboard</title>
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#app{position:absolute;left:0;top:0;width:1024px;height:768px;-webkit-transform-origin:0 0;transform-origin:0 0;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
+.p{position:absolute;border-radius:14px;border:1px solid rgba(150,210,255,.6);background:-webkit-linear-gradient(top,rgba(50,120,240,.5),rgba(8,36,140,.72));background:linear-gradient(to bottom,rgba(50,120,240,.5),rgba(8,36,140,.72));-webkit-box-shadow:0 0 10px rgba(80,170,255,.4);box-shadow:0 0 10px rgba(80,170,255,.4);text-align:center}
+.ti{position:absolute;left:14px;top:8px;font-size:19px;font-weight:bold}
+#hl{position:absolute;left:12px;top:3px;font-size:24px;font-weight:bold;line-height:28px}
+#clk{left:3px;top:34px;width:424px;height:424px}
+#cs{position:absolute;left:4px;top:4px}
+#wm{left:430px;top:34px;width:190px;height:424px}
+#wi{font-size:154px;margin-top:8px;line-height:164px}
+#wt{font-size:74px;font-weight:bold;line-height:84px}
+#ws{font-size:28px;margin-top:8px}
+#wh{font-size:17px;margin-top:12px}
+#wu{margin:20px 12px 0;padding:10px 4px;border-radius:20px;background:rgba(255,255,255,.15);font-size:18px}\n#updbar{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;color:#d9eaff}
+#cal{left:623px;top:34px;width:398px;height:424px}
+#ctt{position:absolute;left:0;right:0;top:10px;font-size:20px;font-weight:bold}
+.nb{position:absolute;top:6px;width:36px;height:32px;border-radius:16px;border:1px solid rgba(150,210,255,.7);background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:28px}
+#cg{position:absolute;left:4px;right:4px;top:44px;width:390px;table-layout:fixed;border-collapse:collapse}
+#cg th{height:26px;font-size:15px}
+#cg td{height:47px;text-align:center;vertical-align:middle}
+#cg b{display:block;font-size:22px;line-height:24px}
+#cg s{display:block;font-size:11px;line-height:13px;text-decoration:none;color:#bcd9ff}
+.o{opacity:.45}.su{color:#ff6b6b}.su s{color:#ff9d9d}
+.td{background:rgba(120,190,255,.35);border:2px solid #fff;border-radius:10px}
+#ci{position:absolute;left:10px;right:10px;top:362px;text-align:left;font-size:14px;line-height:20px;border-top:1px solid rgba(150,210,255,.5);padding-top:6px}
+#dg{font-size:13px;color:#ffe28a}
+#det{left:3px;top:461px;width:505px;height:304px;text-align:left}
+#tl{position:absolute;left:10px;top:38px;width:485px}
+.t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
+.t i{float:left;font-style:normal;font-size:58px;margin-right:8px;line-height:62px}
+.t small{display:block;font-size:14px}.t b{display:block;font-size:22px}.t em{display:block;font-style:normal;font-size:13px;color:#9dffb0}
+.t2{float:left;width:242px;height:74px;padding:10px 4px}
+.t2 i{float:left;font-style:normal;font-size:64px;margin-right:10px;line-height:66px}
+.t2 small{display:block;font-size:14px}.t2 b{display:block;font-size:26px}
+#fc{left:511px;top:461px;width:510px;height:304px}
+#fl{position:absolute;left:7px;top:46px}
+.f{float:left;width:82px;text-align:center}
+.f u{display:block;text-decoration:none;font-size:16px;font-weight:bold}
+.f div{font-size:14px;margin-top:2px}.f span{display:block;font-size:78px;line-height:88px;margin:8px 0 5px;white-space:nowrap}
+.f b{display:block;font-size:16px}
+</style></head><body>
+<div id="app">
+<div id="hl">📍 Hà Nội</div>
+
+
+<div class="p" id="wm"><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu">💧 Độ ẩm <b id="hu">--</b>%</div><div id="updbar">🔄 Cập nhật: <span id="upd">--:--</span></div></div>
+
+<div class="p" id="clk"><svg id="cs" width="414" height="414" viewBox="0 0 240 240"></svg></div>
+
+<div class="p" id="cal"><button class="nb" id="pv" style="left:10px">‹</button><div id="ctt"></div><button class="nb" id="nx" style="right:10px">›</button><table id="cg"></table>
+<div id="ci">Năm <b id="ny"></b> • Tháng <b id="nm"></b> • Ngày <b id="nd"></b><div id="dg"></div></div></div>
+
+<div class="p" id="det"><div class="ti">🌡 Chi tiết thời tiết</div><div id="tl">
+<div class="t"><i>💨</i><div class="tcopy"><small>Gió</small><b><span id="wd">--</span> km/h</b><em id="wdr"></em></div></div>
+<div class="t"><i>💧</i><div class="tcopy"><small>Khả năng mưa</small><b><span id="rn">--</span>%</b></div></div>
+<div class="t"><i>🌡</i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
+<div class="t"><i>☀️</i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
+<div class="t"><i>🍃</i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
+<div class="t"><i>🌀</i><div class="tcopy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
+<div class="t2"><i>🌅</i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
+<div class="t2"><i>🌇</i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
+</div></div>
+
+<div class="p" id="fc"><div class="ti">📆 Dự báo 6 ngày tới</div><div id="fl"></div></div>
+</div>
+<script>
+var NS="http://www.w3.org/2000/svg";
+var LAT=21.0285,LON=105.8542;
+var W="./data/forecast.json";
+var A="./data/air-quality.json";
+var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
+var WD=["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
+var DIR=["Bắc","Đông Bắc","Đông","Đông Nam","Nam","Tây Nam","Tây","Tây Bắc"];
+function $(i){return document.getElementById(i)}
+function p2(n){return n<10?"0"+n:""+n}
+function dow(d){return d===0?"CN":"Thứ "+(d+1)}
+
+/* ===== Âm lịch (thuật toán Hồ Ngọc Đức) ===== */
+function INT(d){return Math.floor(d)}
+function jdFromDate(dd,mm,yy){var a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;var jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;if(jd<2299161){jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083}return jd}
+function NewMoon(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J=J+0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;var Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;var F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);C=C-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(dr*2*Mp);C=C-0.0004*Math.sin(dr*3*Mp);C=C+0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mp));C=C-0.0074*Math.sin(dr*(M-Mp))+0.0004*Math.sin(dr*(2*F+M));C=C-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mp));C=C+0.0010*Math.sin(dr*(2*F-Mp))+0.0005*Math.sin(dr*(2*Mp+M));var dt;if(T<-11){dt=0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3}else{dt=-0.000278+0.000265*T+0.000262*T2}return J+C-dt}
+function SunLong(jdn){var T=(jdn-2451545.0)/36525,T2=T*T,dr=Math.PI/180;var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;var L0=280.46645+36000.76983*T+0.0003032*T2;var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);DL=DL+(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);var L=(L0+DL)*dr;return L-Math.PI*2*INT(L/(Math.PI*2))}
+function sunL(d,tz){return INT(SunLong(d-0.5-tz/24)/Math.PI*6)}
+function nmDay(k,tz){return INT(NewMoon(k)+0.5+tz/24)}
+function lm11(yy,tz){var off=jdFromDate(31,12,yy)-2415021;var k=INT(off/29.530588853);var nm=nmDay(k,tz);if(sunL(nm,tz)>=9){nm=nmDay(k-1,tz)}return nm}
+function leapOff(a11,tz){var k=INT((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sunL(nmDay(k+i,tz),tz);do{last=arc;i++;arc=sunL(nmDay(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function lunar(dd,mm,yy){var tz=7,dn=jdFromDate(dd,mm,yy),k=INT((dn-2415021.076998695)/29.530588853),ms=nmDay(k+1,tz);if(ms>dn){ms=nmDay(k,tz)}var a11=lm11(yy,tz),b11=a11,ly;if(a11>=ms){ly=yy;a11=lm11(yy-1,tz)}else{ly=yy+1;b11=lm11(yy+1,tz)}var ld=dn-ms+1,diff=INT((ms-a11)/29),lmo=diff+11;if(b11-a11>365){var lo=leapOff(a11,tz);if(diff>=lo){lmo=diff+10}}if(lmo>12){lmo-=12}if(lmo>=11&&diff<4){ly-=1}return[ld,lmo,ly,dn]}
+
+/* ===== Đồng hồ kim ===== */
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k])}p.appendChild(e);return e}
+var svg=$("cs"),hH,hM,hS,tT,tD,tL;
+(function(){
+el("circle",{cx:120,cy:120,r:116,fill:"#0b2a7a",stroke:"#e8b84a","stroke-width":5},svg);
+var R=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"],i,a,c,s;
+for(i=0;i<60;i++){a=i*6*Math.PI/180;c=Math.cos(a);s=Math.sin(a);var r2=i%5?102:94;el("line",{x1:120+109*s,y1:120-109*c,x2:120+r2*s,y2:120-r2*c,stroke:i%5?"#9fc4ff":"#ffd84a","stroke-width":i%5?1:3},svg)}
+for(i=0;i<12;i++){a=i*30*Math.PI/180;var t=el("text",{x:120+82*Math.sin(a),y:120-82*Math.cos(a)+6,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:i%3?"#fff":"#ffd84a"},svg);t.textContent=R[i]}
+tT=el("text",{x:120,y:144,"text-anchor":"middle","font-size":26,"font-weight":"bold",fill:"#fff"},svg);
+tD=el("text",{x:120,y:166,"text-anchor":"middle","font-size":11.5,fill:"#fff"},svg);
+tL=el("text",{x:120,y:182,"text-anchor":"middle","font-size":11.5,fill:"#ffd84a"},svg);
+hH=el("line",{x1:120,y1:120,x2:120,y2:64,stroke:"#ffd84a","stroke-width":6,"stroke-linecap":"round"},svg);
+hM=el("line",{x1:120,y1:120,x2:120,y2:36,stroke:"#ffe28a","stroke-width":4,"stroke-linecap":"round"},svg);
+hS=el("line",{x1:120,y1:136,x2:120,y2:28,stroke:"#ff2d2d","stroke-width":2,"stroke-linecap":"round"},svg);
+el("circle",{cx:120,cy:120,r:7,fill:"#ff2d2d"},svg)})();
+function rot(e,d){e.setAttribute("transform","rotate("+d+" 120 120)")}
+
+/* ===== Ngày giờ ===== */
+function hn(){return new Date(Date.now()+(420+new Date().getTimezoneOffset())*60000)}
+var cy,cm,lastKey="",lastSec=-1;
+function frame(){
+var n=hn(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+rot(hS,s*6);rot(hM,(m+s/60)*6);rot(hH,(h%12+m/60)*30);
+if(s!==lastSec){lastSec=s;tT.textContent=p2(h)+":"+p2(m)+":"+p2(s);
+var key=n.getFullYear()+"-"+n.getMonth()+"-"+n.getDate();
+if(key!==lastKey){lastKey=key;dayInfo(n);cy=n.getFullYear();cm=n.getMonth()+1;cal()}}}
+function dayInfo(n){
+var d=n.getDate(),mo=n.getMonth()+1,y=n.getFullYear(),L=lunar(d,mo,y),dw=n.getDay();
+var ds=p2(d)+"/"+p2(mo)+"/"+y;
+if($("hd"))$("hd").textContent=dow(dw)+", "+ds;
+tD.textContent=dow(dw)+", "+ds;
+tL.textContent=L[0]+"/"+L[1]+" Âm lịch";
+$("ny").textContent=CAN[(L[2]+6)%10]+" "+CHI[(L[2]+8)%12];
+$("nm").textContent=CAN[(L[2]*12+L[1]+3)%10]+" "+CHI[(L[1]+1)%12];
+var dc=(L[3]+1)%12;
+$("nd").textContent=CAN[(L[3]+9)%10]+" "+CHI[dc];
+var g=GH[dc%6],o=[],i;for(i=0;i<6;i++){o.push(CHI[g[i]])}
+$("dg").textContent="Giờ tốt: "+o.join(", ")}
+
+/* ===== Lịch tháng ===== */
+function cal(){
+$("ctt").textContent="Tháng "+cm+" năm "+cy;
+var t=hn(),ty=t.getFullYear(),tm=t.getMonth()+1,td=t.getDate();
+var off=(new Date(cy,cm-1,1).getDay()+6)%7;
+var h="<tr><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class='su'>CN</th></tr>",i,r,c,x,cl;
+for(r=0;r<6;r++){h+="<tr>";for(c=0;c<7;c++){i=r*7+c;x=new Date(cy,cm-1,1-off+i);
+var dd=x.getDate(),mm=x.getMonth()+1,yy=x.getFullYear(),L=lunar(dd,mm,yy);
+cl=(mm!==cm?"o ":"")+(c===6?"su ":"")+((yy===ty&&mm===tm&&dd===td)?"td":"");
+h+="<td class='"+cl+"'><b>"+dd+"</b><s>"+(L[0]===1?"1/"+L[1]:L[0])+"</s></td>"}h+="</tr>"}
+$("cg").innerHTML=h}
+function mv(k){cm+=k;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}cal()}
+$("pv").onclick=function(){mv(-1)};$("nx").onclick=function(){mv(1)};
+
+/* ===== Thời tiết ===== */
+function wx(c){if(c===0)return["☀️","Trời quang"];if(c===1)return["🌤","Ít mây"];if(c===2)return["⛅","Có mây"];if(c===3)return["☁️","Nhiều mây"];if(c<50)return["🌫","Sương mù"];if(c<60)return["🌦","Mưa phùn"];if(c<70)return["🌧","Có mưa"];if(c<80)return["🌨","Tuyết"];if(c<90)return["🌦","Mưa rào"];return["⛈","Giông bão"]}
+function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}try{x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}};x.onerror=function(){end(null)};x.ontimeout=function(){end(null)};x.send()}catch(e){end(null)}}
+function R(v){return Math.round(v)}
+function load(){
+get(W,function(d){
+if(!d||!d.current){$("upd").textContent="lỗi mạng";return}
+var c=d.current,y=d.daily,w=wx(c.weather_code),i,o="";
+$("wi").textContent=w[0];$("wt").textContent=R(c.temperature_2m)+"°C";$("ws").textContent=w[1];
+$("wh").textContent="Cao "+R(y.temperature_2m_max[0])+"° • Thấp "+R(y.temperature_2m_min[0])+"°";
+$("hu").textContent=R(c.relative_humidity_2m);
+$("wd").textContent=R(c.wind_speed_10m);$("wdr").textContent=DIR[R(c.wind_direction_10m/45)%8];
+$("rn").textContent=y.precipitation_probability_max[0];
+$("fl2").textContent=R(c.apparent_temperature);$("ps").textContent=R(c.surface_pressure);
+var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uvl").textContent=u<=2?"Thấp":u<=5?"Vừa":u<=7?"Cao":u<=10?"Rất cao":"Cực cao";
+$("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
+for(i=0;i<6;i++){var p=y.time[i].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]),f=wx(y.weather_code[i]);
+o+="<div class='f'><u>"+(i===0?"Hôm nay":dow(dt.getDay()))+"</u><div>"+p[2]+"/"+p[1]+"</div><span>"+f[0]+"</span><b>"+R(y.temperature_2m_max[i])+"° / "+R(y.temperature_2m_min[i])+"°</b><div>Mưa "+y.precipitation_probability_max[i]+"%</div></div>"}
+$("fl").innerHTML=o;
+var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
+get(A,function(d){if(d&&d.current){var a=R(d.current.us_aqi);$("aq").textContent=a;$("aql").textContent=a<=50?"Tốt":a<=100?"Trung bình":a<=150?"Kém":a<=200?"Xấu":a<=300?"Rất xấu":"Nguy hại"}})}
+
+/* ===== Co giãn vừa màn hình ===== */
+function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
+window.onresize=fit;window.onorientationchange=fit;
+document.addEventListener("touchmove",function(e){e.preventDefault()},false);
+fit();frame();setInterval(frame,1000);load();setInterval(load,900000);
+</script></body></html>
