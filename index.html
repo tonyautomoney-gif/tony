@@ -76,8 +76,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 <script>
 var NS="http://www.w3.org/2000/svg";
 var LAT=21.0285,LON=105.8542;
-var W="https://tony-weather.tonyautomoney.workers.dev/forecast";
-var A="https://tony-weather.tonyautomoney.workers.dev/air-quality";
+var W="./data/forecast.json";
+var A="./data/air-quality.json";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
@@ -117,12 +117,10 @@ function rot(e,d){e.setAttribute("transform","rotate("+d+" 120 120)")}
 
 /* ===== Ngày giờ ===== */
 function hn(){return new Date(Date.now()+(420+new Date().getTimezoneOffset())*60000)}
-var cy,cm,lastKey="",lastSec=-1,lastF=0;
-function frame(ts){
-requestAnimationFrame(frame);
-if(ts-lastF<20)return;lastF=ts;
-var n=hn(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds(),sf=s+n.getMilliseconds()/1000;
-rot(hS,sf*6);rot(hM,(m+sf/60)*6);rot(hH,(h%12+m/60+sf/3600)*30);
+var cy,cm,lastKey="",lastSec=-1;
+function frame(){
+var n=hn(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+rot(hS,s*6);rot(hM,(m+s/60)*6);rot(hH,(h%12+m/60)*30);
 if(s!==lastSec){lastSec=s;tT.textContent=p2(h)+":"+p2(m)+":"+p2(s);
 var key=n.getFullYear()+"-"+n.getMonth()+"-"+n.getDate();
 if(key!==lastKey){lastKey=key;dayInfo(n);cy=n.getFullYear();cm=n.getMonth()+1;cal()}}}
@@ -155,7 +153,7 @@ $("pv").onclick=function(){mv(-1)};$("nx").onclick=function(){mv(1)};
 
 /* ===== Thời tiết ===== */
 function wx(c){if(c===0)return["☀️","Trời quang"];if(c===1)return["🌤","Ít mây"];if(c===2)return["⛅","Có mây"];if(c===3)return["☁️","Nhiều mây"];if(c<50)return["🌫","Sương mù"];if(c<60)return["🌦","Mưa phùn"];if(c<70)return["🌧","Có mưa"];if(c<80)return["🌨","Tuyết"];if(c<90)return["🌦","Mưa rào"];return["⛈","Giông bão"]}
-function get(u,cb){var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}cb(d)}};x.send()}
+function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}try{x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}};x.onerror=function(){end(null)};x.ontimeout=function(){end(null)};x.send()}catch(e){end(null)}}
 function R(v){return Math.round(v)}
 /* ===== Kiểm tra kết nối dành cho iPad đời cũ ===== */
 function checkWeather(){
@@ -215,5 +213,5 @@ get(A,function(d){if(d&&d.current){var a=R(d.current.us_aqi);$("aq").textContent
 function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
 window.onresize=fit;window.onorientationchange=fit;
 document.addEventListener("touchmove",function(e){e.preventDefault()},false);
-fit();requestAnimationFrame(frame);load();setInterval(load,900000);
+fit();frame();setInterval(frame,1000);load();setInterval(load,900000);
 </script></body></html>
