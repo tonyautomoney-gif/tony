@@ -206,6 +206,28 @@ function setStaticIcons(){
 function wx(c){if(c===0)return[0,"Trời quang"];if(c===1)return[1,"Ít mây"];if(c===2)return[2,"Có mây"];if(c===3)return[3,"Nhiều mây"];if(c<50)return[45,"Sương mù"];if(c<60)return[55,"Mưa phùn"];if(c<70)return[65,"Có mưa"];if(c<80)return[75,"Tuyết"];if(c<90)return[85,"Mưa rào"];return[95,"Giông bão"]}
 function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}try{x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}};x.onerror=function(){end(null)};x.ontimeout=function(){end(null)};x.send()}catch(e){end(null)}}
 function R(v){return Math.round(v)}
+var forecastDaily=null,airData=null;
+function aqiForDay(date){
+ if(!airData||!airData.hourly||!airData.hourly.time||!airData.hourly.us_aqi)return null;
+ var vals=airData.hourly.us_aqi,best=null;
+ for(var j=0;j<airData.hourly.time.length;j++){
+  if(airData.hourly.time[j].substring(0,10)===date&&vals[j]!=null){var v=Number(vals[j]);if(isFinite(v))best=best===null?v:Math.max(best,v)}
+ }
+ return best===null?null:Math.round(best);
+}
+function aqiLabel(v){return v<=50?'Tốt':v<=100?'Trung bình':v<=150?'Kém':v<=200?'Xấu':v<=300?'Rất xấu':'Nguy hại'}
+function uvLabel(v){return v<=2?'Thấp':v<=5?'Vừa':v<=7?'Cao':v<=10?'Rất cao':'Cực cao'}
+function drawForecast(){
+ if(!forecastDaily)return;
+ var y=forecastDaily,o='';
+ for(var i=0;i<6;i++){
+  var p=y.time[i].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var uv=y.uv_index_max&&y.uv_index_max[i]!=null?R(y.uv_index_max[i]):null;
+  var aq=aqiForDay(y.time[i]);
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong>"+(uv===null?'--':uv)+"</strong>"+(uv===null?'':' · '+uvLabel(uv))+"</div><div class='fmeta'>AQI <strong>"+(aq===null?'--':aq)+"</strong>"+(aq===null?'':' · '+aqiLabel(aq))+"</div></div>";
+ }
+ $('fl').innerHTML=o;
+}
 function load(){
 get(W,function(d){
 if(!d||!d.current){$("upd").textContent="lỗi mạng";return}
@@ -218,13 +240,9 @@ $("rn").textContent=y.precipitation_probability_max[0];
 $("fl2").textContent=R(c.apparent_temperature);$("ps").textContent=R(c.surface_pressure);
 var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uvl").textContent=u<=2?"Thấp":u<=5?"Vừa":u<=7?"Cao":u<=10?"Rất cao":"Cực cao";
 $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
-for(i=0;i<6;i++){var p=y.time[i].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]),f=wx(y.weather_code[i]);
-var wind=y.wind_speed_10m_max&&y.wind_speed_10m_max[i]!=null?R(y.wind_speed_10m_max[i]):null;
-var rainmm=y.precipitation_sum&&y.precipitation_sum[i]!=null?Number(y.precipitation_sum[i]).toFixed(1):null;
-o+="<div class='f'><u>"+(i===0?"Hôm nay":dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>Mưa <strong>"+y.precipitation_probability_max[i]+"%</strong></div><div class='fmeta'>Gió <strong>"+(wind===null?"--":wind)+"</strong> km/h</div><div class='fmeta'>Lượng mưa <strong>"+(rainmm===null?"--":rainmm)+"</strong> mm</div></div>"}
-$("fl").innerHTML=o;
+forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
-get(A,function(d){if(d&&d.current){var a=R(d.current.us_aqi);$("aq").textContent=a;$("aql").textContent=a<=50?"Tốt":a<=100?"Trung bình":a<=150?"Kém":a<=200?"Xấu":a<=300?"Rất xấu":"Nguy hại"}})}
+get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
 /* ===== Co giãn vừa màn hình ===== */
 function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
