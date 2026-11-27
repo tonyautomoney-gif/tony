@@ -1,0 +1,25 @@
+name: Update weather data
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-weather.yml'
+      - 'scripts/update_weather.py'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+      - name: Fetch weather and air quality
+        run: python3 scripts/update_weather.py
+      - name: Publish refreshed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/forecast.json data/air-quality.json
+          git diff --cached --quiet || (git commit -m 'Update weather data' && git push)
