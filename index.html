@@ -108,9 +108,9 @@ el("circle",{cx:120,cy:120,r:117,fill:"#0b2a7a",stroke:"none"},svg);
 var R=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"],i,a,c,s;
 for(i=0;i<60;i++){a=i*6*Math.PI/180;c=Math.cos(a);s=Math.sin(a);var outer=113,inner=i%5?110:106;el("line",{x1:120+outer*s,y1:120-outer*c,x2:120+inner*s,y2:120-inner*c,stroke:i%5?"#a9c9f5":"#f5d77b","stroke-width":i%5?0.8:1.45,"stroke-linecap":"round"},svg)}
 for(i=0;i<12;i++){a=i*30*Math.PI/180;var t=el("text",{x:120+91*Math.sin(a),y:120-91*Math.cos(a)+5,"text-anchor":"middle","font-size":14,"font-weight":"600",fill:i%3?"#f3f7ff":"#ffdc83"},svg);t.textContent=R[i]}
-tT=el("text",{x:120,y:144,"text-anchor":"middle","font-size":26,"font-weight":"bold",fill:"#fff"},svg);
-tD=el("text",{x:120,y:166,"text-anchor":"middle","font-size":11.5,fill:"#fff"},svg);
-tL=el("text",{x:120,y:182,"text-anchor":"middle","font-size":11.5,fill:"#ffd84a"},svg);
+tT=el("text",{x:120,y:82,"text-anchor":"middle","font-size":22,"font-weight":"bold",fill:"#fff"},svg);
+tD=el("text",{x:120,y:166,"text-anchor":"middle","font-size":11.5,fill:"#eaf5ff"},svg);
+tL=el("text",{x:120,y:182,"text-anchor":"middle","font-size":11.5,fill:"#ffe18a"},svg);
 hH=el("line",{x1:120,y1:120,x2:120,y2:64,stroke:"#ffd84a","stroke-width":4.2,"stroke-linecap":"round"},svg);
 hM=el("line",{x1:120,y1:120,x2:120,y2:23,stroke:"#ffe7a0","stroke-width":2.55,"stroke-linecap":"round"},svg);
 hS=el("g",{},svg);
@@ -172,30 +172,23 @@ function detailIcon(name,size){
  return svgBase(s,size||48);
 }
 function weatherIcon(code,size){
- var z=size||140, defs='<defs>'+
- '<linearGradient id="sunG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7a8"/><stop offset=".48" stop-color="#ffc94f"/><stop offset="1" stop-color="#ff8b35"/></linearGradient>'+
- '<linearGradient id="cloudG" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9dfff"/></linearGradient>'+
- '<linearGradient id="rainG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0ff"/><stop offset="1" stop-color="#269cff"/></linearGradient>'+
- '<linearGradient id="boltG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff58a"/><stop offset="1" stop-color="#ff9e32"/></linearGradient>'+
- '<linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#80e6ff"/></linearGradient>'+
- '<filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
- '</defs>';
- var sun='<g filter="url(#softGlow)"><circle cx="25" cy="24" r="13" fill="url(#sunG)"/></g>'+
- '<g stroke="#ffd86b" stroke-width="3.2" stroke-linecap="round"><path d="M25 3v7M25 38v7M4 24h7M39 24h7M10 9l5 5m20 20 5 5M40 9l-5 5M15 34l-5 5"/></g>';
- var cloud='<path d="M17 47h31c9 0 13-6 13-13 0-8-6-14-14-14-2-10-10-16-19-16-10 0-18 7-19 17C3 23 0 29 0 35c0 7 7 12 17 12z" fill="url(#cloudG)" stroke="#e8f8ff" stroke-width="2.2" stroke-linejoin="round"/>'+
- '<path d="M11 37c3 3 7 4 12 4h25c4 0 7-1 9-4" fill="none" stroke="#7fcaff" stroke-width="2" opacity=".8"/>';
- var drops='<g fill="url(#rainG)" stroke="#a8f1ff" stroke-width="1"><path d="M17 49c0-5 6-12 6-12s6 7 6 12a6 6 0 1 1-12 0z"/><path d="M35 53c0-5 6-12 6-12s6 7 6 12a6 6 0 1 1-12 0z"/><path d="M49 48c0-4 5-10 5-10s5 6 5 10a5 5 0 1 1-10 0z"/></g>';
- var snow='<g fill="none" stroke="url(#snowG)" stroke-width="2.8" stroke-linecap="round"><path d="M20 48v12m-5-9 10 6m0-6-10 6M42 48v12m-5-9 10 6m0-6-10 6"/></g>';
- var fog='<g fill="none" stroke="#c5edff" stroke-width="3.4" stroke-linecap="round"><path d="M8 28h46M4 38h53M12 48h40"/></g>';
- var bolt='<path d="M34 34 22 49h10l-5 13 18-22H34l7-6z" fill="url(#boltG)" stroke="#fff1a0" stroke-width="1.5" stroke-linejoin="round"/>';
+ var z=size||140;
+ var defs='<defs>'+ 
+ '<linearGradient id="sunOrb" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff9c4"/><stop offset=".45" stop-color="#ffd65a"/><stop offset="1" stop-color="#ff922e"/></linearGradient>'+ 
+ '<linearGradient id="cloudFace" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dff4ff"/><stop offset="1" stop-color="#8bc8f4"/></linearGradient>'+ 
+ '<linearGradient id="rainDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ffff"/><stop offset=".5" stop-color="#58d4ff"/><stop offset="1" stop-color="#2685ee"/></linearGradient>'+ 
+ '<linearGradient id="boltFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8a6"/><stop offset="1" stop-color="#ff9b24"/></linearGradient>'+ 
+ '<filter id="wxShadow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/><feOffset dy="2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+ 
+ '<filter id="sunGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+ '</defs>';
+ var sun='<g filter="url(#sunGlow)"><circle cx="25" cy="24" r="14" fill="#ffca50" opacity=".22"/><circle cx="25" cy="24" r="10.5" fill="url(#sunOrb)"/></g><g stroke="#ffd46a" stroke-width="3.1" stroke-linecap="round"><path d="M25 3v6M25 39v6M4 24h6M40 24h6M10 9l4 4m22 22 4 4M40 9l-4 4M14 35l-4 4"/></g>';
+ var cloud='<g filter="url(#wxShadow)"><path d="M16 46h33c8 0 12-5 12-12 0-7-5-12-12-13-2-9-9-15-18-15-10 0-17 7-18 16C6 22 2 27 2 34c0 7 6 12 14 12z" fill="url(#cloudFace)" stroke="#f5fcff" stroke-width="1.7"/><path d="M10 37c4 4 8 5 14 5h24c4 0 8-2 10-5" fill="none" stroke="#82bde8" stroke-width="2" opacity=".65"/><path d="M22 12c5-4 13-3 17 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>';
+ var rain='<g fill="url(#rainDrop)" stroke="#b9f5ff" stroke-width=".8"><path d="M16 49c0-4 5-10 5-10s5 6 5 10a5 5 0 1 1-10 0z"/><path d="M32 53c0-4 5-10 5-10s5 6 5 10a5 5 0 1 1-10 0z"/><path d="M47 49c0-4 4-9 4-9s4 5 4 9a4 4 0 1 1-8 0z"/></g>';
+ var snow='<g fill="none" stroke="#d8fbff" stroke-width="2.4" stroke-linecap="round"><path d="M21 48v12m-5-9 10 6m0-6-10 6M43 48v12m-5-9 10 6m0-6-10 6"/></g>';
+ var fog='<g fill="none" stroke="#c8edff" stroke-width="3.3" stroke-linecap="round" opacity=".95"><path d="M8 27h47M4 37h54M11 47h42"/></g>';
+ var bolt='<path d="M35 34 23 49h10l-5 13 18-23H35l7-5z" fill="url(#boltFace)" stroke="#fff4ae" stroke-width="1.3" stroke-linejoin="round"/>';
+ var partly='<g transform="translate(8 10) scale(.88)">'+sun+'</g><g transform="translate(10 17)">'+cloud+'</g>';
  var s='';
- if(code===0) s=sun;
- else if(code===1) s=sun+'<g transform="translate(10 15)">'+cloud+'</g>';
- else if(code<=3) s=cloud;
- else if(code<50) s=fog;
- else if((code>=71&&code<=77)||(code>=85&&code<=86)) s=cloud+snow;
- else if(code>=95) s=cloud+bolt+drops;
- else if(code>=51) s=cloud+drops;
+ if(code===0)s=sun; else if(code===1)s=partly; else if(code<=3)s=cloud; else if(code<50)s=cloud+fog; else if((code>=71&&code<=77)||(code>=85&&code<=86))s=cloud+snow; else if(code>=95)s=cloud+bolt+rain; else if(code>=51)s=cloud+rain;
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+z+'" height="'+z+'" viewBox="0 0 64 64" role="img" aria-hidden="true">'+defs+s+'</svg>';
 }
 function setStaticIcons(){
