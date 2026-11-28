@@ -53,8 +53,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 .f span{display:block;height:83px;margin:4px 0 3px;white-space:nowrap}
 .f span svg{display:block;width:76px;height:76px;margin:0 auto;overflow:visible}
 .f b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px;margin:2px 0 8px;color:#fff}
-.f .fmeta{font-size:13px;line-height:20px;color:#d9edff;white-space:nowrap}
+.f .fmeta{font-size:12px;line-height:17px;color:#d9edff;white-space:normal;overflow-wrap:break-word;margin-top:2px}
 .f .fmeta strong{color:#8fe5ff;font-weight:700}
+.f .flevel{font-size:11px;line-height:14px;color:#b9d9ff;white-space:normal;min-height:14px;overflow-wrap:break-word}
+.f .flevel.missing{color:#ffe39a;font-size:10px}
 </style></head><body>
 <div id="app">
 
@@ -211,7 +213,7 @@ function aqiForDay(date){
  if(!airData||!airData.hourly||!airData.hourly.time||!airData.hourly.us_aqi)return null;
  var vals=airData.hourly.us_aqi,best=null;
  for(var j=0;j<airData.hourly.time.length;j++){
-  if(airData.hourly.time[j].substring(0,10)===date&&vals[j]!=null){var v=Number(vals[j]);if(isFinite(v))best=best===null?v:Math.max(best,v)}
+  if(String(airData.hourly.time[j]).substring(0,10)===date&&vals[j]!=null){var v=Number(vals[j]);if(isFinite(v)&&v>=0)best=best===null?v:Math.max(best,v)}
  }
  return best===null?null:Math.round(best);
 }
@@ -224,7 +226,9 @@ function drawForecast(){
   var p=y.time[i].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
   var uv=y.uv_index_max&&y.uv_index_max[i]!=null?R(y.uv_index_max[i]):null;
   var aq=aqiForDay(y.time[i]);
-  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong>"+(uv===null?'--':uv)+"</strong>"+(uv===null?'':' · '+uvLabel(uv))+"</div><div class='fmeta'>AQI <strong>"+(aq===null?'--':aq)+"</strong>"+(aq===null?'':' · '+aqiLabel(aq))+"</div></div>";
+  var uvText=uv===null?"Chưa có":""+uvLabel(uv);
+  var aqText=aq===null?"Chưa có":""+aqiLabel(aq);
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div><div class='fmeta'>AQI <strong>"+(aq===null?'—':aq)+"</strong></div><div class='flevel"+(aq===null?' missing':'')+"'>"+aqText+"</div></div>";
  }
  $('fl').innerHTML=o;
 }
