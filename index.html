@@ -346,8 +346,35 @@ var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
 /* ===== Co giãn vừa màn hình ===== */
-function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
-window.onresize=fit;window.onorientationchange=fit;
-document.addEventListener("touchmove",function(e){if(window.innerWidth>800)e.preventDefault()},false);
+function fit(){
+ var w=window.innerWidth||document.documentElement.clientWidth,
+     h=window.innerHeight||document.documentElement.clientHeight,
+     a=$("app"),landscape=w>h;
+ /* Man hinh hep dung bo cuc responsive CSS; khong ap transform co dinh. */
+ if(w<=800){
+   a.style.webkitTransform="none";a.style.transform="none";
+   document.documentElement.style.height="auto";document.body.style.height="auto";
+   document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
+   return;
+ }
+ /* Man hinh ngang uu tien phu kin chieu rong. Neu ty le man hinh qua rong,
+    cho phep cuon doc nhe thay vi thu nho dashboard va de lai hai dai den. */
+ var s=landscape?w/1024:Math.min(w/1024,h/768);
+ var scaledH=768*s;
+ var top=landscape?0:Math.max(0,(h-scaledH)/2);
+ var t="translate("+Math.max(0,(w-1024*s)/2)+"px,"+top+"px) scale("+s+")";
+ a.style.webkitTransform=t;a.style.transform=t;
+ if(landscape && scaledH>h+2){
+   document.documentElement.style.height=(scaledH+4)+"px";document.body.style.height=(scaledH+4)+"px";
+   document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
+ }else{
+   document.documentElement.style.height="100%";document.body.style.height="100%";
+   document.documentElement.style.overflowY="hidden";document.body.style.overflowY="hidden";
+ }
+}
+window.addEventListener("resize",fit,false);
+window.addEventListener("orientationchange",function(){setTimeout(fit,80)},false);
+fit();
+document.addEventListener("touchmove",function(e){if(window.innerWidth>800 && document.documentElement.scrollHeight<=window.innerHeight+2)e.preventDefault()},false);
 fit();frame();setInterval(frame,40);load();setInterval(load,900000);
 </script></body></html>
