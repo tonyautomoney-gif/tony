@@ -366,19 +366,16 @@ function fit(){
    document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
    return;
  }
- /* Man hinh ngang uu tien phu kin chieu rong. Neu ty le man hinh qua rong,
-    cho phep cuon doc nhe thay vi thu nho dashboard va de lai hai dai den. */
- /* Dành khoảng 20px phía trên cho thanh trạng thái iPad mini 1.
-    Ở ngang, thu nhẹ tỷ lệ để toàn bộ dashboard vẫn vừa vùng còn lại. */
+ /* iPad ngang: phủ kín chiều rộng, không thu nhỏ dashboard theo chiều cao.
+    Chừa vùng trạng thái ở trên; giữ nguyên tỷ lệ và kích thước nội dung gốc. */
  var statusSpace=landscape?20:0;
- var usableH=Math.max(1,h-statusSpace);
- var s=landscape?Math.min(w/1024,usableH/768):Math.min(w/1024,h/768);
+ var s=w/1024;
  var scaledH=768*s;
  var top=landscape?statusSpace:Math.max(0,(h-scaledH)/2);
- var t="translate("+Math.max(0,(w-1024*s)/2)+"px,"+top+"px) scale("+s+")";
+ var t="translate(0px,"+top+"px) scale("+s+")";
  a.style.webkitTransform=t;a.style.transform=t;
- if(landscape && scaledH>h+2){
-   document.documentElement.style.height=(scaledH+4)+"px";document.body.style.height=(scaledH+4)+"px";
+ if(landscape && (top+scaledH)>h+2){
+   document.documentElement.style.height=(top+scaledH+4)+"px";document.body.style.height=(top+scaledH+4)+"px";
    document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
  }else{
    document.documentElement.style.height="100%";document.body.style.height="100%";
