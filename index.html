@@ -15,10 +15,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 #cs{position:absolute;left:4px;top:4px}
 #wm{left:430px;top:34px;width:190px;height:424px;border-radius:18px;overflow:hidden}
 #loc{position:absolute;left:0;right:0;top:5px;text-align:center;font-size:16px;font-weight:700;letter-spacing:2px;color:#eaf7ff;text-shadow:0 1px 5px rgba(0,25,90,.45)}
-#wi{height:132px;margin-top:22px;text-align:center;overflow:hidden}
-#wi svg{display:block;width:116px;height:116px;margin:0 auto;max-width:100%;overflow:hidden}
+#wi{height:120px;margin-top:22px;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#wi svg{display:block;width:104px;height:104px;margin:0 auto;max-width:100%;overflow:visible;flex:0 0 auto}
 #wt{font-size:64px;font-weight:600;line-height:76px;letter-spacing:-1px}
-#ws{display:block;width:100%;max-width:100%;padding:0 7px;box-sizing:border-box;font-size:20px;line-height:26px;height:28px;margin:5px auto 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ws{display:block;width:100%;max-width:100%;padding:0 10px;box-sizing:border-box;font-size:18px;line-height:24px;height:26px;margin:3px auto 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wh{font-size:16px;line-height:21px;margin-top:9px;white-space:nowrap}
 #wu{position:absolute;left:12px;right:12px;bottom:39px;margin:0;padding:6px 4px;height:38px;line-height:24px;border-radius:18px;background:rgba(255,255,255,.15);font-size:17px;white-space:nowrap}
 #updbar{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;line-height:18px;color:#d9eaff}
@@ -207,10 +207,10 @@ function weatherIcon(code,size){
  var snow='<g fill="none" stroke="#d8fbff" stroke-width="2.4" stroke-linecap="round"><path d="M21 48v12m-5-9 10 6m0-6-10 6M43 48v12m-5-9 10 6m0-6-10 6"/></g>';
  var fog='<g fill="none" stroke="#c8edff" stroke-width="3.3" stroke-linecap="round" opacity=".95"><path d="M8 27h47M4 37h54M11 47h42"/></g>';
  var bolt='<path d="M35 34 23 49h10l-5 13 18-23H35l7-5z" fill="url(#boltFace)" stroke="#fff4ae" stroke-width="1.3" stroke-linejoin="round"/>';
- var partly='<g transform="translate(8 10) scale(.88)">'+sun+'</g><g transform="translate(10 17)">'+cloud+'</g>';
+ var partly='<g transform="translate(6 6) scale(.78)">'+sun+'</g><g transform="translate(0 15) scale(.92)">'+cloud+'</g>';
  var s='';
  if(code===0)s=sun; else if(code===1||code===2)s=partly; else if(code===3)s=cloud; else if(code<50)s=cloud+fog; else if((code>=71&&code<=77)||(code>=85&&code<=86))s=cloud+snow; else if(code>=95)s=cloud+bolt+rain; else if(code>=51)s=cloud+rain;
- return '<svg xmlns="http://www.w3.org/2000/svg" width="'+z+'" height="'+z+'" viewBox="0 0 64 64" role="img" aria-hidden="true">'+defs+s+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+z+'" height="'+z+'" viewBox="-3 -3 70 70" role="img" aria-hidden="true">'+defs+s+'</svg>';
 }
 function setStaticIcons(){
  var nodes=document.getElementsByTagName('i'),i,n;
