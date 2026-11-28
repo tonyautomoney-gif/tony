@@ -275,25 +275,26 @@ forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
-/* ===== Tu dong vua tron dashboard vao man hinh, khong cuon doc/ngang ===== */
+/* ===== Responsive: scale dong nhat, giu dung ti le dong ho va cac khoi ===== */
 function fit(){
  var w=window.innerWidth||document.documentElement.clientWidth,
      h=window.innerHeight||document.documentElement.clientHeight,
-     a=$("app"),landscape=w>h;
+     a=$("app");
  if(!w||!h)return;
- /* iPad ngang: danh rieng 20px cho status bar; cac man hinh khac dung tron viewport. */
- var topSpace=(landscape && w>=800)?20:0;
+ /* Danh rieng vung status bar tren iPad mini nam ngang; khong thay doi noi dung dashboard. */
+ var isIPadLandscape=(w>=900 && w>h && h>=600 && h<=900);
+ var topSpace=isIPadLandscape?20:0;
  var availH=Math.max(1,h-topSpace);
- var sx=w/1024;
- var sy=Math.min(sx,availH/768);
- var renderedH=768*sy;
+ /* Chi dung mot he so scale cho ca hai truc de mat dong ho luon tron. */
+ var scale=Math.min(w/1024,availH/768);
+ var renderedW=1024*scale, renderedH=768*scale;
+ var left=Math.max(0,(w-renderedW)/2);
  var top=topSpace+Math.max(0,(availH-renderedH)/2);
- /* Giữ toàn bộ chiều ngang; chỉ nén nhẹ chiều cao nếu cần để không mất viền dưới. */
- var t="translate(0px,"+top+"px) scale("+sx+","+sy+")";
+ var transform="translate("+left+"px,"+top+"px) scale("+scale+")";
  a.style.position="absolute";a.style.left="0";a.style.top="0";
  a.style.width="1024px";a.style.height="768px";
  a.style.webkitTransformOrigin="0 0";a.style.transformOrigin="0 0";
- a.style.webkitTransform=t;a.style.transform=t;
+ a.style.webkitTransform=transform;a.style.transform=transform;
  document.documentElement.style.width="100%";document.body.style.width="100%";
  document.documentElement.style.height="100%";document.body.style.height="100%";
  document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
@@ -301,6 +302,6 @@ function fit(){
 window.addEventListener("resize",fit,false);
 window.addEventListener("orientationchange",function(){setTimeout(fit,80)},false);
 fit();
-document.addEventListener("touchmove",function(e){e.preventDefault()}, {passive:false});
+document.addEventListener("touchmove",function(e){e.preventDefault()},false);
 fit();frame();setInterval(frame,40);load();setInterval(load,900000);
 </script></body></html>
