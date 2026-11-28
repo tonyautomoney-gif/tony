@@ -11,9 +11,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 #app{position:absolute;left:0;top:0;width:1024px;height:768px;-webkit-transform-origin:0 0;transform-origin:0 0;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
 .p{position:absolute;border-radius:18px;border:1px solid rgba(190,225,255,.42);background:-webkit-linear-gradient(top,rgba(62,137,245,.43),rgba(7,37,126,.68));background:linear-gradient(155deg,rgba(62,137,245,.43),rgba(7,37,126,.68));-webkit-box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
 .ti{position:absolute;left:16px;top:10px;font-size:18px;font-weight:600;letter-spacing:.2px;color:#f2f8ff}
-#clk{left:3px;top:34px;width:424px;height:424px;border-radius:50%;border:1.5px solid rgba(210,239,255,.95);background:radial-gradient(circle at 38% 30%,rgba(35,91,190,.82),rgba(5,28,99,.92));box-shadow:0 0 7px rgba(140,215,255,.55),0 0 18px rgba(80,175,255,.28),0 7px 22px rgba(0,16,70,.25),inset 0 1px 8px rgba(255,255,255,.08)}
+#clk{left:3px;top:4px;width:424px;height:424px;border-radius:50%;border:1.5px solid rgba(210,239,255,.95);background:radial-gradient(circle at 38% 30%,rgba(35,91,190,.82),rgba(5,28,99,.92));box-shadow:0 0 7px rgba(140,215,255,.55),0 0 18px rgba(80,175,255,.28),0 7px 22px rgba(0,16,70,.25),inset 0 1px 8px rgba(255,255,255,.08)}
 #cs{position:absolute;left:4px;top:4px}
-#wm{left:430px;top:34px;width:190px;height:424px;border-radius:18px;overflow:hidden}
+#wm{left:430px;top:4px;width:190px;height:424px;border-radius:18px;overflow:hidden}
 #loc{position:absolute;left:0;right:0;top:5px;text-align:center;font-size:16px;font-weight:700;letter-spacing:2px;color:#eaf7ff;text-shadow:0 1px 5px rgba(0,25,90,.45)}
 #wi{height:120px;margin-top:22px;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #wi svg{display:block;width:104px;height:104px;margin:0 auto;max-width:100%;overflow:visible;flex:0 0 auto}
@@ -21,8 +21,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 #ws{display:block;width:100%;max-width:100%;padding:0 10px;box-sizing:border-box;font-size:18px;line-height:24px;height:26px;margin:3px auto 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wh{font-size:16px;line-height:21px;margin-top:9px;white-space:nowrap}
 #wu{position:absolute;left:12px;right:12px;bottom:39px;margin:0;padding:6px 4px;height:38px;line-height:24px;border-radius:18px;background:rgba(255,255,255,.15);font-size:17px;white-space:nowrap}
-#updbar{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;line-height:18px;color:#d9eaff}
-#cal{left:623px;top:34px;width:398px;height:424px;border-radius:18px}
+#topbar{position:absolute;left:0;right:0;top:19px;height:14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:0 15px;color:#eef8ff;font-size:13px;line-height:14px;text-shadow:0 1px 4px rgba(0,20,80,.45);white-space:nowrap;z-index:5}
+#toploc{font-weight:800;letter-spacing:1.5px}
+#topdate{font-weight:600;text-align:center;color:#e2f1ff}
+#topupdate{font-size:12px;color:#d4eaff}
+#updbar{position:absolute;left:0;right:0;bottom:9px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;gap:5px;text-align:center;font-size:12px;line-height:16px;color:#d4eaff;letter-spacing:.2px;text-shadow:0 1px 4px rgba(0,20,80,.45);white-space:nowrap}
+#updicon{width:14px;height:14px;display:inline-block;vertical-align:middle;opacity:.95; -webkit-flex:0 0 14px;flex:0 0 14px}
+#upd{font-weight:700;color:#fff;letter-spacing:.4px}
+#cal{left:623px;top:4px;width:398px;height:424px;border-radius:18px}
 #ctt{position:absolute;left:0;right:0;top:11px;font-size:20px;font-weight:600;letter-spacing:.2px}
 .nb{position:absolute;top:6px;width:36px;height:32px;border-radius:16px;border:1px solid rgba(150,210,255,.7);background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:28px}
 #cg{position:absolute;left:4px;right:4px;top:44px;width:390px;table-layout:fixed;border-collapse:collapse}
@@ -34,7 +40,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 .td{background:rgba(120,190,255,.35);border:2px solid #fff;border-radius:10px}
 #ci{position:absolute;left:10px;right:10px;top:362px;text-align:left;font-size:14px;line-height:20px;border-top:1px solid rgba(150,210,255,.5);padding-top:6px}
 #dg{font-size:13px;color:#ffe28a}
-#det{left:3px;top:461px;width:505px;height:304px;text-align:left;border-radius:18px}
+#det{left:3px;top:432px;width:505px;height:332px;text-align:left;border-radius:18px}
 #tl{position:absolute;left:10px;top:38px;width:485px}
 .t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
 .t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
@@ -52,7 +58,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 .t2 i{float:left;display:block;width:54px;height:58px;margin-right:9px;font-style:normal}
 .t2 i svg{display:block;width:50px;height:50px;margin:3px auto}
 .t2 small{display:block;font-size:14px}.t2 b{display:block;font-size:26px}
-#fc{left:511px;top:461px;width:510px;height:304px;border-radius:18px}
+#fc{left:511px;top:432px;width:510px;height:332px;border-radius:18px}
 #fl{position:absolute;left:7px;top:43px;width:496px}
 .f{float:left;width:82px;height:246px;text-align:center;padding:0 1px;border-right:1px solid rgba(190,225,255,.22);overflow:hidden}
 .f:last-child{border-right:0}
@@ -77,6 +83,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 @media screen and (max-width:800px){
  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
  #app{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh;padding:12px 10px 18px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:flex-start;align-content:flex-start;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:none!important;transform:none!important;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
+ #topbar{position:relative;left:auto;right:auto;top:auto;width:100%;height:30px;padding:0 5px;font-size:clamp(11px,2.1vw,14px);margin:0 0 2px;order:-1} #topupdate{font-size:clamp(10px,1.8vw,12px)}
  #clk,#wm,#cal,#det,#fc{position:relative!important;left:auto!important;top:auto!important;margin:6px 0;width:100%;}
  #clk{width:calc(50% - 6px);height:auto;min-height:0;border-radius:50%;}
  #cs{position:absolute;left:1%;top:1%;width:98%;height:98%;}
@@ -108,6 +115,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 }
 @media screen and (max-width:560px){
  #app{-webkit-flex-direction:column;flex-direction:column;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;padding:10px 9px 18px}
+ #topbar{height:28px;margin-bottom:3px;padding:0 2px;font-size:11px} #topupdate{font-size:10px}
  #clk,#wm,#cal,#det,#fc{width:100%;margin:6px 0}
  #clk{width:88vw;height:88vw;min-height:0;max-width:360px;max-height:360px;-webkit-align-self:center;align-self:center}
  #wm{height:370px}
@@ -154,8 +162,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 
 </style></head><body>
 <div id="app">
-
-<div class="p" id="wm"><div id="loc">HÀ NỘI</div><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu"><span id="humidityIcon"></span> Độ ẩm <b id="hu">--</b>%</div><div id="updbar">🔄 Cập nhật: <span id="upd">--:--</span></div></div>
+<div class="p" id="wm"><div id="loc">HÀ NỘI</div><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu"><span id="humidityIcon"></span> Độ ẩm <b id="hu">--</b>%</div><div id="updbar"><svg id="updicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="#bfeaff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cập nhật</span><b id="upd">--:--</b></div></div>
 
 <div class="p" id="clk"><svg id="cs" width="414" height="414" viewBox="0 0 240 240"></svg></div>
 
@@ -236,6 +243,7 @@ function dayInfo(n){
 var d=n.getDate(),mo=n.getMonth()+1,y=n.getFullYear(),L=lunar(d,mo,y),dw=n.getDay();
 var ds=p2(d)+"/"+p2(mo)+"/"+y;
 if($("hd"))$("hd").textContent=dow(dw)+", "+ds;
+if($("topdate"))$("topdate").textContent=dow(dw)+", "+ds;
 tD.textContent=dow(dw)+", "+ds;
 tL.textContent=L[0]+"/"+L[1]+" Âm lịch";
 $("ny").textContent=CAN[(L[2]+6)%10]+" "+CHI[(L[2]+8)%12];
