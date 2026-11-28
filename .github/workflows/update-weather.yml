@@ -1,7 +1,10 @@
 name: Update weather data
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Continuous 9-minute cadence across hour boundaries
+    - cron: '0,9,18,27,36,45,54 0-23/3 * * *'
+    - cron: '3,12,21,30,39,48,57 1-23/3 * * *'
+    - cron: '6,15,24,33,42,51 2-23/3 * * *'
   workflow_dispatch:
   push:
     paths:
