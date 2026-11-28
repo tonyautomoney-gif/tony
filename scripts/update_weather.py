@@ -39,4 +39,10 @@ if len(air["hourly"]["time"]) != len(air["hourly"]["us_aqi"]):
     raise RuntimeError("Air-quality forecast timestamps and AQI values do not match")
 write_json("data/forecast.json", forecast)
 write_json("data/air-quality.json", air)
-print("Weather, UV and AQI data updated successfully; requested up to 7 air-quality forecast days")
+# Report actual AQI date coverage. The API parameter permits up to 7 days,
+# but the underlying atmospheric model may publish fewer forecast days.
+aq_dates = sorted({str(t)[:10] for t, v in zip(air["hourly"]["time"], air["hourly"]["us_aqi"]) if v is not None})
+print("Weather and UV updated successfully")
+print("AQI forecast dates actually returned (%d): %s" % (len(aq_dates), ", ".join(aq_dates) if aq_dates else "none"))
+if len(aq_dates) < 6:
+    print("NOTICE: The provider returned fewer than 6 AQI forecast dates; later days will display as unavailable rather than fabricated.")
