@@ -80,7 +80,86 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 .f .fmeta strong.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.38)}
 
 
-/* Responsive one-page fit: retain the original dashboard composition and scale it to the viewport. */
+/* ===== Responsive: giu bo cuc goc tren iPad mini ngang; tu sap xep tren man hinh hep ===== */
+@media screen and (max-width:800px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #app{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh;padding:24px 10px 18px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:flex-start;align-content:flex-start;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:none!important;transform:none!important;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
+ #topbar{position:relative;left:auto;right:auto;top:auto;width:100%;height:30px;padding:0 5px;font-size:clamp(11px,2.1vw,14px);margin:0 0 2px;order:-1} #topupdate{font-size:clamp(10px,1.8vw,12px)}
+ #clk,#wm,#cal,#det,#fc{position:relative!important;left:auto!important;top:auto!important;margin:6px 0;width:100%;}
+ #clk{width:calc(50% - 6px);height:auto;min-height:0;border-radius:50%;}
+ #cs{position:absolute;left:1%;top:1%;width:98%;height:98%;}
+ #wm{width:calc(50% - 6px);height:370px;min-width:0;}
+ #wi{margin-top:20px;height:112px}
+ #wt{font-size:clamp(38px,7vw,56px);line-height:1.25}
+ #ws{font-size:clamp(14px,2.8vw,18px)}
+ #wh{font-size:clamp(12px,2.3vw,15px);white-space:normal;padding:0 5px}
+ #wu{left:7px;right:7px;font-size:14px}
+ #cal{height:424px;min-width:0}
+ #cg{left:1%;right:1%;width:98%}
+ #cg td{height:47px}
+ #ci{left:8px;right:8px;font-size:13px}
+ #det{height:304px;min-width:0}
+ #tl{left:2%;width:96%}
+ .t{width:33.333%;padding-left:2px;padding-right:2px}
+ .t2{width:50%}
+ #fc{height:320px;min-width:0;overflow:hidden}
+ #fl{left:0;right:0;top:43px;width:100%;height:260px;display:-webkit-flex;display:flex;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+ .f{-webkit-flex:0 0 16.666%;flex:0 0 16.666%;width:16.666%;min-width:0;height:250px;padding:0 2px}
+ .f u{font-size:clamp(12px,2.2vw,17px)}
+ .f .fdate{font-size:clamp(11px,2vw,15px)}
+ .f span svg{width:clamp(44px,8vw,68px);height:clamp(44px,8vw,68px)}
+ .f span{height:70px}
+ .f b{font-size:clamp(12px,2vw,16px)}
+ .f .fmeta{font-size:clamp(10px,1.8vw,13px)}
+ .f .fmeta strong{font-size:clamp(12px,2vw,16px);padding:0 2px}
+ .f .flevel{font-size:clamp(10px,1.7vw,12px)}
+}
+@media screen and (max-width:560px){
+ #app{-webkit-flex-direction:column;flex-direction:column;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;padding:24px 9px 18px}
+ #topbar{height:28px;margin-bottom:3px;padding:0 2px;font-size:11px} #topupdate{font-size:10px}
+ #clk,#wm,#cal,#det,#fc{width:100%;margin:6px 0}
+ #clk{width:88vw;height:88vw;min-height:0;max-width:360px;max-height:360px;-webkit-align-self:center;align-self:center}
+ #wm{height:370px}
+ #wi{height:112px}
+ #wt{font-size:58px;line-height:68px}
+ #ws{font-size:18px}
+ #wh{font-size:15px}
+ #cal{height:424px}
+ #cg th{font-size:13px}
+ #cg td{height:47px}
+ #cg b{font-size:20px}
+ #det{height:330px}
+ #tl{top:40px;left:2%;width:96%;}
+ .t{width:33.333%;height:88px;padding:9px 2px}
+ .t i{width:34px;height:48px;margin-right:3px}
+ .t i svg{width:32px;height:32px;margin:7px auto}
+ .t small{font-size:12px;line-height:16px}
+ .t b{font-size:19px;line-height:25px}
+ .t em{font-size:12px;line-height:16px}
+ .t2{width:50%;height:66px;padding:7px 3px}
+ .t2 i{width:42px;height:48px;margin-right:4px}
+ .t2 i svg{width:40px;height:40px}
+ .t2 small{font-size:12px}
+ .t2 b{font-size:22px}
+ #fc{height:320px}
+ #fl{width:100%;}
+ .f{-webkit-flex:0 0 92px;flex:0 0 92px;width:92px;padding:0 3px}
+ .f u{font-size:15px}
+ .f .fdate{font-size:14px}
+ .f span svg{width:66px;height:66px}
+ .f b{font-size:15px}
+ .f .fmeta{font-size:12px}
+ .f .fmeta strong{font-size:15px;padding:0 4px}
+ .f .flevel{font-size:11px}
+}
+@media screen and (min-width:561px) and (max-width:800px){
+ #clk{height:calc((100vw - 44px)/2);}
+ #wm{height:calc((100vw - 44px)/2);min-height:330px;max-height:390px}
+ #wi{margin-top:18px;height:105px}
+ #wt{font-size:clamp(42px,6vw,58px);line-height:1.2}
+ #wu{bottom:34px}
+ #updbar{font-size:12px}
+}
 
 </style></head><body>
 <div id="app">
@@ -275,37 +354,53 @@ forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
-/* ===== Responsive: full width, fit height without side gutters ===== */
+/* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
 function fit(){
  var w=window.innerWidth||document.documentElement.clientWidth,
      h=window.innerHeight||document.documentElement.clientHeight,
-     a=$("app"),clk=$("clk");
+     a=$("app"),clk=$("clk"),landscape=w>h;
  if(!w||!h)return;
- /* iPad mini landscape: reserve the status-bar strip; keep the dashboard flush to both sides. */
- var isIPadLandscape=(w>=900 && w>h && h>=600 && h<=900);
- var topSpace=isIPadLandscape?20:0;
- var availH=Math.max(1,h-topSpace);
- /* Independent X/Y fitting fills the viewport. Counter-adjust only the clock so its face stays perfectly round. */
- var scaleX=Math.min(1,w/1024);
- var scaleY=Math.min(1,availH/768);
- var transform="translate(0px,"+topSpace+"px) scale("+scaleX+","+scaleY+")";
- a.style.position="absolute";a.style.left="0";a.style.top="0";
- a.style.width="1024px";a.style.height="768px";
- a.style.webkitTransformOrigin="0 0";a.style.transformOrigin="0 0";
- a.style.webkitTransform=transform;a.style.transform=transform;
- if(clk){
-   var clockY=scaleX/scaleY;
-   clk.style.webkitTransformOrigin="50% 50%";clk.style.transformOrigin="50% 50%";
-   clk.style.webkitTransform="scale(1,"+clockY+")";clk.style.transform="scale(1,"+clockY+")";
+ /* Thiet bi man hinh hep: giu nguyen CSS responsive hien co, khong ap transform. */
+ if(w<=800){
+   a.style.webkitTransform="none";a.style.transform="none";
+   document.documentElement.style.height="auto";document.body.style.height="auto";
+   document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
+   return;
  }
- document.documentElement.style.width="100%";document.body.style.width="100%";
+ /* iPad mini nam ngang: giu dung cach tran vien hai ben da hoat dong.
+    Chi tru 20px phia tren cho status bar; khong gioi han scaleX bang chieu cao.
+    Thu nhe truc doc de vua phan con lai, bu rieng dong ho de mat van tron. */
+ var isIPadMiniLandscape=(landscape && w>=900 && w<=1200 && h>=600 && h<=900);
+ if(isIPadMiniLandscape){
+   var statusSpace=20;
+   var scaleX=w/1024;             // luon phu het chieu rong viewport
+   var scaleY=(h-statusSpace)/768; // vua chieu cao con lai sau status bar
+   var t="translate(0px,"+statusSpace+"px) scale("+scaleX+","+scaleY+")";
+   a.style.position="absolute";a.style.left="0";a.style.top="0";
+   a.style.width="1024px";a.style.height="768px";
+   a.style.webkitTransformOrigin="0 0";a.style.transformOrigin="0 0";
+   a.style.webkitTransform=t;a.style.transform=t;
+   if(clk){
+     var clockY=scaleX/scaleY;
+     clk.style.webkitTransformOrigin="50% 50%";clk.style.transformOrigin="50% 50%";
+     clk.style.webkitTransform="scale(1,"+clockY+")";clk.style.transform="scale(1,"+clockY+")";
+   }
+   document.documentElement.style.width="100%";document.body.style.width="100%";
+   document.documentElement.style.height="100%";document.body.style.height="100%";
+   document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
+   return;
+ }
+ /* Cac man hinh rong khac: giu cach fit cu, khong thay doi bo cuc. */
+ var scale=w/1024, scaledH=768*scale;
+ var top=landscape?0:Math.max(0,(h-scaledH)/2);
+ var transform="translate(0px,"+top+"px) scale("+scale+")";
+ a.style.webkitTransform=transform;a.style.transform=transform;
  document.documentElement.style.height="100%";document.body.style.height="100%";
- document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
+ document.documentElement.style.overflowY="hidden";document.body.style.overflowY="hidden";
 }
-
 window.addEventListener("resize",fit,false);
 window.addEventListener("orientationchange",function(){setTimeout(fit,80)},false);
 fit();
-document.addEventListener("touchmove",function(e){e.preventDefault()},false);
+document.addEventListener("touchmove",function(e){if(window.innerWidth>800 && document.documentElement.scrollHeight<=window.innerHeight+2)e.preventDefault()},false);
 fit();frame();setInterval(frame,40);load();setInterval(load,900000);
 </script></body></html>
