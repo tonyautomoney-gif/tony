@@ -275,30 +275,34 @@ forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
-/* ===== Responsive: scale dong nhat, giu dung ti le dong ho va cac khoi ===== */
+/* ===== Responsive: full width, fit height without side gutters ===== */
 function fit(){
  var w=window.innerWidth||document.documentElement.clientWidth,
      h=window.innerHeight||document.documentElement.clientHeight,
-     a=$("app");
+     a=$("app"),clk=$("clk");
  if(!w||!h)return;
- /* Danh rieng vung status bar tren iPad mini nam ngang; khong thay doi noi dung dashboard. */
+ /* iPad mini landscape: reserve the status-bar strip; keep the dashboard flush to both sides. */
  var isIPadLandscape=(w>=900 && w>h && h>=600 && h<=900);
  var topSpace=isIPadLandscape?20:0;
  var availH=Math.max(1,h-topSpace);
- /* Chi dung mot he so scale cho ca hai truc de mat dong ho luon tron. */
- var scale=Math.min(w/1024,availH/768);
- var renderedW=1024*scale, renderedH=768*scale;
- var left=Math.max(0,(w-renderedW)/2);
- var top=topSpace+Math.max(0,(availH-renderedH)/2);
- var transform="translate("+left+"px,"+top+"px) scale("+scale+")";
+ /* Independent X/Y fitting fills the viewport. Counter-adjust only the clock so its face stays perfectly round. */
+ var scaleX=Math.min(1,w/1024);
+ var scaleY=Math.min(1,availH/768);
+ var transform="translate(0px,"+topSpace+"px) scale("+scaleX+","+scaleY+")";
  a.style.position="absolute";a.style.left="0";a.style.top="0";
  a.style.width="1024px";a.style.height="768px";
  a.style.webkitTransformOrigin="0 0";a.style.transformOrigin="0 0";
  a.style.webkitTransform=transform;a.style.transform=transform;
+ if(clk){
+   var clockY=scaleX/scaleY;
+   clk.style.webkitTransformOrigin="50% 50%";clk.style.transformOrigin="50% 50%";
+   clk.style.webkitTransform="scale(1,"+clockY+")";clk.style.transform="scale(1,"+clockY+")";
+ }
  document.documentElement.style.width="100%";document.body.style.width="100%";
  document.documentElement.style.height="100%";document.body.style.height="100%";
  document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
 }
+
 window.addEventListener("resize",fit,false);
 window.addEventListener("orientationchange",function(){setTimeout(fit,80)},false);
 fit();
