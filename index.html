@@ -83,7 +83,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 /* ===== Responsive: giu bo cuc goc tren iPad mini ngang; tu sap xep tren man hinh hep ===== */
 @media screen and (max-width:800px){
  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
- #app{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh;padding:12px 10px 18px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:flex-start;align-content:flex-start;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:none!important;transform:none!important;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
+ #app{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh;padding:24px 10px 18px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:flex-start;align-content:flex-start;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:none!important;transform:none!important;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
  #topbar{position:relative;left:auto;right:auto;top:auto;width:100%;height:30px;padding:0 5px;font-size:clamp(11px,2.1vw,14px);margin:0 0 2px;order:-1} #topupdate{font-size:clamp(10px,1.8vw,12px)}
  #clk,#wm,#cal,#det,#fc{position:relative!important;left:auto!important;top:auto!important;margin:6px 0;width:100%;}
  #clk{width:calc(50% - 6px);height:auto;min-height:0;border-radius:50%;}
@@ -115,7 +115,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
  .f .flevel{font-size:clamp(10px,1.7vw,12px)}
 }
 @media screen and (max-width:560px){
- #app{-webkit-flex-direction:column;flex-direction:column;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;padding:10px 9px 18px}
+ #app{-webkit-flex-direction:column;flex-direction:column;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;padding:24px 9px 18px}
  #topbar{height:28px;margin-bottom:3px;padding:0 2px;font-size:11px} #topupdate{font-size:10px}
  #clk,#wm,#cal,#det,#fc{width:100%;margin:6px 0}
  #clk{width:88vw;height:88vw;min-height:0;max-width:360px;max-height:360px;-webkit-align-self:center;align-self:center}
@@ -368,9 +368,13 @@ function fit(){
  }
  /* Man hinh ngang uu tien phu kin chieu rong. Neu ty le man hinh qua rong,
     cho phep cuon doc nhe thay vi thu nho dashboard va de lai hai dai den. */
- var s=landscape?w/1024:Math.min(w/1024,h/768);
+ /* Dành khoảng 20px phía trên cho thanh trạng thái iPad mini 1.
+    Ở ngang, thu nhẹ tỷ lệ để toàn bộ dashboard vẫn vừa vùng còn lại. */
+ var statusSpace=landscape?20:0;
+ var usableH=Math.max(1,h-statusSpace);
+ var s=landscape?Math.min(w/1024,usableH/768):Math.min(w/1024,h/768);
  var scaledH=768*s;
- var top=landscape?0:Math.max(0,(h-scaledH)/2);
+ var top=landscape?statusSpace:Math.max(0,(h-scaledH)/2);
  var t="translate("+Math.max(0,(w-1024*s)/2)+"px,"+top+"px) scale("+s+")";
  a.style.webkitTransform=t;a.style.transform=t;
  if(landscape && scaledH>h+2){
