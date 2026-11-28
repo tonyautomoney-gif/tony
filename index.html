@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hà Nội">
+<title>Hà Nội Dashboard</title>
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#app{position:absolute;left:0;top:0;width:1024px;height:768px;-webkit-transform-origin:0 0;transform-origin:0 0;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
+.p{position:absolute;border-radius:18px;border:1px solid rgba(190,225,255,.42);background:-webkit-linear-gradient(top,rgba(62,137,245,.43),rgba(7,37,126,.68));background:linear-gradient(155deg,rgba(62,137,245,.43),rgba(7,37,126,.68));-webkit-box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
+.ti{position:absolute;left:16px;top:10px;font-size:18px;font-weight:600;letter-spacing:.2px;color:#f2f8ff}
+#clk{left:3px;top:34px;width:424px;height:424px;border-radius:50%;border:1.5px solid rgba(210,239,255,.95);background:radial-gradient(circle at 38% 30%,rgba(35,91,190,.82),rgba(5,28,99,.92));box-shadow:0 0 7px rgba(140,215,255,.55),0 0 18px rgba(80,175,255,.28),0 7px 22px rgba(0,16,70,.25),inset 0 1px 8px rgba(255,255,255,.08)}
+#cs{position:absolute;left:4px;top:4px}
+#wm{left:430px;top:34px;width:190px;height:424px;border-radius:18px}
+#loc{position:absolute;left:0;right:0;top:5px;text-align:center;font-size:16px;font-weight:700;letter-spacing:2px;color:#eaf7ff;text-shadow:0 1px 5px rgba(0,25,90,.45)}
+#wi{height:154px;margin-top:22px;text-align:center}
+#wi svg{display:block;width:142px;height:142px;margin:0 auto}
+#wt{font-size:70px;font-weight:600;line-height:82px;letter-spacing:-1px}
+#ws{font-size:25px;margin-top:7px;font-weight:500}
+#wh{font-size:17px;margin-top:12px}
+#wu{margin:20px 12px 0;padding:10px 4px;border-radius:20px;background:rgba(255,255,255,.15);font-size:18px}
+#updbar{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;color:#d9eaff}
+#cal{left:623px;top:34px;width:398px;height:424px;border-radius:18px}
+#ctt{position:absolute;left:0;right:0;top:11px;font-size:20px;font-weight:600;letter-spacing:.2px}
+.nb{position:absolute;top:6px;width:36px;height:32px;border-radius:16px;border:1px solid rgba(150,210,255,.7);background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:28px}
+#cg{position:absolute;left:4px;right:4px;top:44px;width:390px;table-layout:fixed;border-collapse:collapse}
+#cg th{height:26px;font-size:15px}
+#cg td{height:47px;text-align:center;vertical-align:middle}
+#cg b{display:block;font-size:22px;line-height:24px}
+#cg s{display:block;font-size:11px;line-height:13px;text-decoration:none;color:#bcd9ff}
+.o{opacity:.45}.su{color:#ff6b6b}.su s{color:#ff9d9d}
+.td{background:rgba(120,190,255,.35);border:2px solid #fff;border-radius:10px}
+#ci{position:absolute;left:10px;right:10px;top:362px;text-align:left;font-size:14px;line-height:20px;border-top:1px solid rgba(150,210,255,.5);padding-top:6px}
+#dg{font-size:13px;color:#ffe28a}
+#det{left:3px;top:461px;width:505px;height:304px;text-align:left;border-radius:18px}
+#tl{position:absolute;left:10px;top:38px;width:485px}
+.t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
+.t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
+.t i svg{display:block;width:44px;height:44px;margin:5px auto}
+.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:14px}.t b{display:block;font-size:22px}.t em{display:block;font-style:normal;font-size:13px;color:#9dffb0}
+.t2{float:left;width:242px;height:74px;padding:10px 4px}
+.t2 i{float:left;display:block;width:54px;height:58px;margin-right:9px;font-style:normal}
+.t2 i svg{display:block;width:50px;height:50px;margin:3px auto}
+.t2 small{display:block;font-size:14px}.t2 b{display:block;font-size:26px}
+#fc{left:511px;top:461px;width:510px;height:304px;border-radius:18px}
+#fl{position:absolute;left:7px;top:43px;width:496px}
+.f{float:left;width:82px;height:246px;text-align:center;padding:0 2px;border-right:1px solid rgba(190,225,255,.13)}
+.f:last-child{border-right:0}
+.f u{display:block;text-decoration:none;font-size:17px;font-weight:700;color:#f5fbff;letter-spacing:.1px}
+.f .fdate{font-size:14px;margin-top:4px;color:#cfe7ff}
+.f span{display:block;height:83px;margin:4px 0 3px;white-space:nowrap}
+.f span svg{display:block;width:76px;height:76px;margin:0 auto;overflow:visible}
+.f b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px;margin:2px 0 8px;color:#fff}
+.f .fmeta{font-size:13px;line-height:20px;color:#d9edff;white-space:nowrap}
+.f .fmeta strong{color:#8fe5ff;font-weight:700}
+</style></head><body>
+<div id="app">
+
+<div class="p" id="wm"><div id="loc">HÀ NỘI</div><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu"><span id="humidityIcon"></span> Độ ẩm <b id="hu">--</b>%</div><div id="updbar">🔄 Cập nhật: <span id="upd">--:--</span></div></div>
+
+<div class="p" id="clk"><svg id="cs" width="414" height="414" viewBox="0 0 240 240"></svg></div>
+
+<div class="p" id="cal"><button class="nb" id="pv" style="left:10px">‹</button><div id="ctt"></div><button class="nb" id="nx" style="right:10px">›</button><table id="cg"></table>
+<div id="ci">Năm <b id="ny"></b> • Tháng <b id="nm"></b> • Ngày <b id="nd"></b><div id="dg"></div></div></div>
+
+<div class="p" id="det"><div class="ti">🌡 Chi tiết thời tiết</div><div id="tl">
+<div class="t"><i data-icon="wind"></i><div class="tcopy"><small>Gió</small><b><span id="wd">--</span> km/h</b><em id="wdr"></em></div></div>
+<div class="t"><i data-icon="rain"></i><div class="tcopy"><small>Khả năng mưa</small><b><span id="rn">--</span>%</b></div></div>
+<div class="t"><i data-icon="thermo"></i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
+<div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
+<div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
+<div class="t"><i data-icon="pressure"></i><div class="tcopy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
+<div class="t2"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
+<div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
+</div></div>
+
+<div class="p" id="fc"><div class="ti">📆 Dự báo 6 ngày tới</div><div id="fl"></div></div>
+</div>
+<script>
+var NS="http://www.w3.org/2000/svg";
+var LAT=21.0285,LON=105.8542;
+var W="./data/forecast.json";
+var A="./data/air-quality.json";
+var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
+var WD=["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
+var DIR=["Bắc","Đông Bắc","Đông","Đông Nam","Nam","Tây Nam","Tây","Tây Bắc"];
+function $(i){return document.getElementById(i)}
+function p2(n){return n<10?"0"+n:""+n}
+function dow(d){return d===0?"CN":"Thứ "+(d+1)}
+
+/* ===== Âm lịch (thuật toán Hồ Ngọc Đức) ===== */
+function INT(d){return Math.floor(d)}
+function jdFromDate(dd,mm,yy){var a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;var jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;if(jd<2299161){jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083}return jd}
+function NewMoon(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;var J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J=J+0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;var Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;var F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;var C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);C=C-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(dr*2*Mp);C=C-0.0004*Math.sin(dr*3*Mp);C=C+0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mp));C=C-0.0074*Math.sin(dr*(M-Mp))+0.0004*Math.sin(dr*(2*F+M));C=C-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mp));C=C+0.0010*Math.sin(dr*(2*F-Mp))+0.0005*Math.sin(dr*(2*Mp+M));var dt;if(T<-11){dt=0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3}else{dt=-0.000278+0.000265*T+0.000262*T2}return J+C-dt}
+function SunLong(jdn){var T=(jdn-2451545.0)/36525,T2=T*T,dr=Math.PI/180;var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;var L0=280.46645+36000.76983*T+0.0003032*T2;var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);DL=DL+(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);var L=(L0+DL)*dr;return L-Math.PI*2*INT(L/(Math.PI*2))}
+function sunL(d,tz){return INT(SunLong(d-0.5-tz/24)/Math.PI*6)}
+function nmDay(k,tz){return INT(NewMoon(k)+0.5+tz/24)}
+function lm11(yy,tz){var off=jdFromDate(31,12,yy)-2415021;var k=INT(off/29.530588853);var nm=nmDay(k,tz);if(sunL(nm,tz)>=9){nm=nmDay(k-1,tz)}return nm}
+function leapOff(a11,tz){var k=INT((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sunL(nmDay(k+i,tz),tz);do{last=arc;i++;arc=sunL(nmDay(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function lunar(dd,mm,yy){var tz=7,dn=jdFromDate(dd,mm,yy),k=INT((dn-2415021.076998695)/29.530588853),ms=nmDay(k+1,tz);if(ms>dn){ms=nmDay(k,tz)}var a11=lm11(yy,tz),b11=a11,ly;if(a11>=ms){ly=yy;a11=lm11(yy-1,tz)}else{ly=yy+1;b11=lm11(yy+1,tz)}var ld=dn-ms+1,diff=INT((ms-a11)/29),lmo=diff+11;if(b11-a11>365){var lo=leapOff(a11,tz);if(diff>=lo){lmo=diff+10}}if(lmo>12){lmo-=12}if(lmo>=11&&diff<4){ly-=1}return[ld,lmo,ly,dn]}
+
+/* ===== Đồng hồ kim ===== */
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k])}p.appendChild(e);return e}
+var svg=$("cs"),hH,hM,hS,tT,tD,tL;
+setStaticIcons();
+(function(){
+el("circle",{cx:120,cy:120,r:117,fill:"#0b2a7a",stroke:"none"},svg);
+/* Vạch phút mảnh, ngắn và nằm sát mép; vạch giờ dài hơn một chút */
+var R=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"],i,a,c,s;
+for(i=0;i<60;i++){a=i*6*Math.PI/180;c=Math.cos(a);s=Math.sin(a);var outer=113,inner=i%5?110:106;el("line",{x1:120+outer*s,y1:120-outer*c,x2:120+inner*s,y2:120-inner*c,stroke:i%5?"#a9c9f5":"#f5d77b","stroke-width":i%5?0.8:1.45,"stroke-linecap":"round"},svg)}
+for(i=0;i<12;i++){a=i*30*Math.PI/180;var t=el("text",{x:120+91*Math.sin(a),y:120-91*Math.cos(a)+5,"text-anchor":"middle","font-size":14,"font-weight":"600",fill:i%3?"#f3f7ff":"#ffdc83"},svg);t.textContent=R[i]}
+tT=el("text",{x:120,y:82,"text-anchor":"middle","font-size":22,"font-weight":"bold",fill:"#fff"},svg);
+tD=el("text",{x:120,y:166,"text-anchor":"middle","font-size":11.5,fill:"#eaf5ff"},svg);
+tL=el("text",{x:120,y:182,"text-anchor":"middle","font-size":11.5,fill:"#ffe18a"},svg);
+hH=el("line",{x1:120,y1:120,x2:120,y2:64,stroke:"#ffd84a","stroke-width":4.2,"stroke-linecap":"round"},svg);
+hM=el("line",{x1:120,y1:120,x2:120,y2:23,stroke:"#ffe7a0","stroke-width":2.55,"stroke-linecap":"round"},svg);
+hS=el("g",{},svg);
+el("line",{x1:120,y1:136,x2:120,y2:13,stroke:"#ff5366","stroke-width":1.05,"stroke-linecap":"round"},hS);
+el("circle",{cx:120,cy:136,r:1.45,fill:"#ff8b98",stroke:"#ffd0d5","stroke-width":.55},hS);
+el("circle",{cx:120,cy:120,r:5.1,fill:"#f5d77b",stroke:"#fff1bd","stroke-width":1.1},svg);
+el("circle",{cx:120,cy:120,r:1.8,fill:"#fff8dc"},svg)})();
+function rot(e,d){e.setAttribute("transform","rotate("+d+" 120 120)")}
+
+/* ===== Ngày giờ ===== */
+function hn(){return new Date(Date.now()+(420+new Date().getTimezoneOffset())*60000)}
+var cy,cm,lastKey="",lastSec=-1;
+function frame(){
+var n=hn(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds(),ms=n.getMilliseconds(),smooth=s+ms/1000;
+/* Kim giây quét liên tục kiểu đồng hồ cơ, không nhảy từng nấc */
+rot(hS,smooth*6);rot(hM,(m+smooth/60)*6);rot(hH,(h%12+(m+smooth/60)/60)*30);
+if(s!==lastSec){lastSec=s;tT.textContent=p2(h)+":"+p2(m)+":"+p2(s);
+var key=n.getFullYear()+"-"+n.getMonth()+"-"+n.getDate();
+if(key!==lastKey){lastKey=key;dayInfo(n);cy=n.getFullYear();cm=n.getMonth()+1;cal()}}}
+function dayInfo(n){
+var d=n.getDate(),mo=n.getMonth()+1,y=n.getFullYear(),L=lunar(d,mo,y),dw=n.getDay();
+var ds=p2(d)+"/"+p2(mo)+"/"+y;
+if($("hd"))$("hd").textContent=dow(dw)+", "+ds;
+tD.textContent=dow(dw)+", "+ds;
+tL.textContent=L[0]+"/"+L[1]+" Âm lịch";
+$("ny").textContent=CAN[(L[2]+6)%10]+" "+CHI[(L[2]+8)%12];
+$("nm").textContent=CAN[(L[2]*12+L[1]+3)%10]+" "+CHI[(L[1]+1)%12];
+var dc=(L[3]+1)%12;
+$("nd").textContent=CAN[(L[3]+9)%10]+" "+CHI[dc];
+var g=GH[dc%6],o=[],i;for(i=0;i<6;i++){o.push(CHI[g[i]])}
+$("dg").textContent="Giờ tốt: "+o.join(", ")}
+
+/* ===== Lịch tháng ===== */
+function cal(){
+$("ctt").textContent="Tháng "+cm+" năm "+cy;
+var t=hn(),ty=t.getFullYear(),tm=t.getMonth()+1,td=t.getDate();
+var off=(new Date(cy,cm-1,1).getDay()+6)%7;
+var h="<tr><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class='su'>CN</th></tr>",i,r,c,x,cl;
+for(r=0;r<6;r++){h+="<tr>";for(c=0;c<7;c++){i=r*7+c;x=new Date(cy,cm-1,1-off+i);
+var dd=x.getDate(),mm=x.getMonth()+1,yy=x.getFullYear(),L=lunar(dd,mm,yy);
+cl=(mm!==cm?"o ":"")+(c===6?"su ":"")+((yy===ty&&mm===tm&&dd===td)?"td":"");
+h+="<td class='"+cl+"'><b>"+dd+"</b><s>"+(L[0]===1?"1/"+L[1]:L[0])+"</s></td>"}h+="</tr>"}
+$("cg").innerHTML=h}
+function mv(k){cm+=k;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}cal()}
+$("pv").onclick=function(){mv(-1)};$("nx").onclick=function(){mv(1)};
+
+/* ===== Bộ icon SVG đồng nhất, không phụ thuộc font emoji ===== */
+function svgBase(body,size){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 64 64" role="img" aria-hidden="true"><g fill="none" stroke="#eaf6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+body+'</g></svg>'}
+function detailIcon(name,size){
+ var y='#ffd45c',b='#77d5ff',s='';
+ if(name==='wind')s='<path d="M7 23h34c9 0 9-13 1-13-4 0-6 3-6 6M7 33h45c8 0 8 12 0 12-4 0-6-3-6-6M7 43h23"/>';
+ else if(name==='rain')s='<path d="M18 38h29a11 11 0 0 0 0-22 15 15 0 0 0-28-2 12 12 0 0 0-1 24z"/><path stroke="'+b+'" d="m23 45-4 8m17-8-4 8m17-8-4 8"/>';
+ else if(name==='thermo')s='<path d="M27 37V13a8 8 0 0 1 16 0v24a14 14 0 1 1-16 0z"/><path stroke="'+y+'" d="M35 20v28"/><circle cx="35" cy="49" r="5" fill="'+y+'" stroke="'+y+'"/>';
+ else if(name==='uv')s='<circle cx="32" cy="32" r="11" stroke="'+y+'"/><path stroke="'+y+'" d="M32 5v8m0 38v8M5 32h8m38 0h8M13 13l6 6m26 26 6 6m0-38-6 6M19 45l-6 6"/>';
+ else if(name==='leaf')s='<path d="M52 10C29 10 12 19 12 38c0 9 7 15 16 15 19 0 24-22 24-43z"/><path stroke="'+y+'" d="M13 53c8-13 18-21 32-30M27 40l-1-12m10 5 12 1"/>';
+ else if(name==='pressure')s='<circle cx="32" cy="34" r="22"/><path d="M17 39a16 16 0 0 1 30 0M32 34l12-10" stroke="'+y+'"/><circle cx="32" cy="34" r="3" fill="'+y+'" stroke="'+y+'"/>';
+ else if(name==='sunrise')s='<path stroke="'+y+'" d="M8 43h48M13 53h38M32 7v13m-18-5 9 9m27-9-9 9M8 30l9 3m39-3-9 3"/><path d="M17 43a15 15 0 0 1 30 0" stroke="'+y+'"/>';
+ else if(name==='sunset')s='<path stroke="'+y+'" d="M8 43h48M13 53h38M32 7v13m-18 5 9 9m27-9-9 9M8 30l9-3m39 3-9-3"/><path d="M17 43a15 15 0 0 0 30 0" stroke="'+y+'"/>';
+ return svgBase(s,size||48);
+}
+function weatherIcon(code,size){
+ var z=size||140;
+ var defs='<defs>'+ 
+ '<linearGradient id="sunOrb" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff9c4"/><stop offset=".45" stop-color="#ffd65a"/><stop offset="1" stop-color="#ff922e"/></linearGradient>'+ 
+ '<linearGradient id="cloudFace" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dff4ff"/><stop offset="1" stop-color="#8bc8f4"/></linearGradient>'+ 
+ '<linearGradient id="rainDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ffff"/><stop offset=".5" stop-color="#58d4ff"/><stop offset="1" stop-color="#2685ee"/></linearGradient>'+ 
+ '<linearGradient id="boltFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8a6"/><stop offset="1" stop-color="#ff9b24"/></linearGradient>'+ 
+ '<filter id="wxShadow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/><feOffset dy="2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+ 
+ '<filter id="sunGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+ '</defs>';
+ var sun='<g filter="url(#sunGlow)"><circle cx="25" cy="24" r="14" fill="#ffca50" opacity=".22"/><circle cx="25" cy="24" r="10.5" fill="url(#sunOrb)"/></g><g stroke="#ffd46a" stroke-width="3.1" stroke-linecap="round"><path d="M25 3v6M25 39v6M4 24h6M40 24h6M10 9l4 4m22 22 4 4M40 9l-4 4M14 35l-4 4"/></g>';
+ var cloud='<g filter="url(#wxShadow)"><path d="M16 46h33c8 0 12-5 12-12 0-7-5-12-12-13-2-9-9-15-18-15-10 0-17 7-18 16C6 22 2 27 2 34c0 7 6 12 14 12z" fill="url(#cloudFace)" stroke="#f5fcff" stroke-width="1.7"/><path d="M10 37c4 4 8 5 14 5h24c4 0 8-2 10-5" fill="none" stroke="#82bde8" stroke-width="2" opacity=".65"/><path d="M22 12c5-4 13-3 17 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>';
+ var rain='<g fill="url(#rainDrop)" stroke="#b9f5ff" stroke-width=".8"><path d="M16 49c0-4 5-10 5-10s5 6 5 10a5 5 0 1 1-10 0z"/><path d="M32 53c0-4 5-10 5-10s5 6 5 10a5 5 0 1 1-10 0z"/><path d="M47 49c0-4 4-9 4-9s4 5 4 9a4 4 0 1 1-8 0z"/></g>';
+ var snow='<g fill="none" stroke="#d8fbff" stroke-width="2.4" stroke-linecap="round"><path d="M21 48v12m-5-9 10 6m0-6-10 6M43 48v12m-5-9 10 6m0-6-10 6"/></g>';
+ var fog='<g fill="none" stroke="#c8edff" stroke-width="3.3" stroke-linecap="round" opacity=".95"><path d="M8 27h47M4 37h54M11 47h42"/></g>';
+ var bolt='<path d="M35 34 23 49h10l-5 13 18-23H35l7-5z" fill="url(#boltFace)" stroke="#fff4ae" stroke-width="1.3" stroke-linejoin="round"/>';
+ var partly='<g transform="translate(8 10) scale(.88)">'+sun+'</g><g transform="translate(10 17)">'+cloud+'</g>';
+ var s='';
+ if(code===0)s=sun; else if(code===1||code===2)s=partly; else if(code===3)s=cloud; else if(code<50)s=cloud+fog; else if((code>=71&&code<=77)||(code>=85&&code<=86))s=cloud+snow; else if(code>=95)s=cloud+bolt+rain; else if(code>=51)s=cloud+rain;
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+z+'" height="'+z+'" viewBox="0 0 64 64" role="img" aria-hidden="true">'+defs+s+'</svg>';
+}
+function setStaticIcons(){
+ var nodes=document.getElementsByTagName('i'),i,n;
+ for(i=0;i<nodes.length;i++){n=nodes[i].getAttribute('data-icon');if(n)nodes[i].innerHTML=detailIcon(n,n==='sunrise'||n==='sunset'?50:44)}
+ $('humidityIcon').innerHTML=detailIcon('rain',22);
+}
+
+/* ===== Thời tiết ===== */
+function wx(c){if(c===0)return[0,"Trời quang"];if(c===1)return[1,"Ít mây"];if(c===2)return[2,"Có mây"];if(c===3)return[3,"Nhiều mây"];if(c<50)return[45,"Sương mù"];if(c<60)return[55,"Mưa phùn"];if(c<70)return[65,"Có mưa"];if(c<80)return[75,"Tuyết"];if(c<90)return[85,"Mưa rào"];return[95,"Giông bão"]}
+function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}try{x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}};x.onerror=function(){end(null)};x.ontimeout=function(){end(null)};x.send()}catch(e){end(null)}}
+function R(v){return Math.round(v)}
+var forecastDaily=null,airData=null;
+function aqiForDay(date){
+ if(!airData||!airData.hourly||!airData.hourly.time||!airData.hourly.us_aqi)return null;
+ var vals=airData.hourly.us_aqi,best=null;
+ for(var j=0;j<airData.hourly.time.length;j++){
+  if(airData.hourly.time[j].substring(0,10)===date&&vals[j]!=null){var v=Number(vals[j]);if(isFinite(v))best=best===null?v:Math.max(best,v)}
+ }
+ return best===null?null:Math.round(best);
+}
+function aqiLabel(v){return v<=50?'Tốt':v<=100?'Trung bình':v<=150?'Kém':v<=200?'Xấu':v<=300?'Rất xấu':'Nguy hại'}
+function uvLabel(v){return v<=2?'Thấp':v<=5?'Vừa':v<=7?'Cao':v<=10?'Rất cao':'Cực cao'}
+function drawForecast(){
+ if(!forecastDaily)return;
+ var y=forecastDaily,o='';
+ for(var i=0;i<6;i++){
+  var p=y.time[i].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var uv=y.uv_index_max&&y.uv_index_max[i]!=null?R(y.uv_index_max[i]):null;
+  var aq=aqiForDay(y.time[i]);
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong>"+(uv===null?'--':uv)+"</strong>"+(uv===null?'':' · '+uvLabel(uv))+"</div><div class='fmeta'>AQI <strong>"+(aq===null?'--':aq)+"</strong>"+(aq===null?'':' · '+aqiLabel(aq))+"</div></div>";
+ }
+ $('fl').innerHTML=o;
+}
+function load(){
+get(W,function(d){
+if(!d||!d.current){$("upd").textContent="lỗi mạng";return}
+var c=d.current,y=d.daily,w=wx(c.weather_code),i,o="";
+$("wi").innerHTML=weatherIcon(c.weather_code,142);$("wt").textContent=R(c.temperature_2m)+"°C";$("ws").textContent=w[1];
+$("wh").textContent="Cao "+R(y.temperature_2m_max[0])+"° • Thấp "+R(y.temperature_2m_min[0])+"°";
+$("hu").textContent=R(c.relative_humidity_2m);
+$("wd").textContent=R(c.wind_speed_10m);$("wdr").textContent=DIR[R(c.wind_direction_10m/45)%8];
+$("rn").textContent=y.precipitation_probability_max[0];
+$("fl2").textContent=R(c.apparent_temperature);$("ps").textContent=R(c.surface_pressure);
+var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uvl").textContent=u<=2?"Thấp":u<=5?"Vừa":u<=7?"Cao":u<=10?"Rất cao":"Cực cao";
+$("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
+forecastDaily=y;drawForecast();
+var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
+get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aql").textContent=aqiLabel(a);drawForecast()}})}
+
+/* ===== Co giãn vừa màn hình ===== */
+function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
+window.onresize=fit;window.onorientationchange=fit;
+document.addEventListener("touchmove",function(e){e.preventDefault()},false);
+fit();frame();setInterval(frame,40);load();setInterval(load,900000);
+</script></body></html>
