@@ -11,8 +11,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #app{position:absolute;left:0;top:0;width:1024px;height:768px;-webkit-transform-origin:0 0;transform-origin:0 0;background:-webkit-linear-gradient(top,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%);background:linear-gradient(to bottom,#2aa0ff 0%,#1060e0 38%,#0a3cb8 70%,#06267a 100%)}
 .p{position:absolute;border-radius:18px;border:1px solid rgba(190,225,255,.42);background:-webkit-linear-gradient(top,rgba(62,137,245,.43),rgba(7,37,126,.68));background:linear-gradient(155deg,rgba(62,137,245,.43),rgba(7,37,126,.68));-webkit-box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);box-shadow:0 5px 18px rgba(0,20,80,.18),inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
 .ti{position:absolute;left:16px;top:10px;font-size:18px;font-weight:600;letter-spacing:.2px;color:#f2f8ff}
-#clk{left:3px;top:4px;width:416px;height:416px;border-radius:50%;border:1.5px solid rgba(210,239,255,.95);background:radial-gradient(circle at 38% 30%,rgba(35,91,190,.82),rgba(5,28,99,.92));box-shadow:0 0 7px rgba(140,215,255,.55),0 0 18px rgba(80,175,255,.28),0 7px 22px rgba(0,16,70,.25),inset 0 1px 8px rgba(255,255,255,.08)}
-#cs{position:absolute;left:4px;top:4px;width:406px;height:406px}
+#clk{left:3px;top:4px;width:426px;height:426px;border-radius:50%;border:1.5px solid rgba(210,239,255,.95);background:radial-gradient(circle at 38% 30%,rgba(35,91,190,.82),rgba(5,28,99,.92));box-shadow:0 0 7px rgba(140,215,255,.55),0 0 18px rgba(80,175,255,.28),0 7px 22px rgba(0,16,70,.25),inset 0 1px 8px rgba(255,255,255,.08)}
+#cs{position:absolute;left:4px;top:4px}
 #wm{left:430px;top:4px;width:190px;height:424px;border-radius:18px;overflow:hidden}
 #loc{position:absolute;left:0;right:0;top:5px;text-align:center;font-size:16px;font-weight:700;letter-spacing:2px;color:#eaf7ff;text-shadow:0 1px 5px rgba(0,25,90,.45)}
 #wi{height:120px;margin-top:22px;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -165,7 +165,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div id="app">
 <div class="p" id="wm"><div id="loc">HÀ NỘI</div><div id="wi">⛅</div><div id="wt">--°C</div><div id="ws">--</div><div id="wh">Cao --° • Thấp --°</div><div id="wu"><span id="humidityIcon"></span> Độ ẩm <b id="hu">--</b>%</div><div id="updbar"><svg id="updicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="#bfeaff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cập nhật</span><b id="upd">--:--</b></div></div>
 
-<div class="p" id="clk"><svg id="cs" width="406" height="406" viewBox="0 0 240 240"></svg></div>
+<div class="p" id="clk"><svg id="cs" width="414" height="414" viewBox="0 0 240 240"></svg></div>
 
 <div class="p" id="cal"><button class="nb" id="pv" style="left:10px">‹</button><div id="ctt"></div><button class="nb" id="nx" style="right:10px">›</button><table id="cg"></table>
 <div id="ci">Năm <b id="ny"></b> • Tháng <b id="nm"></b> • Ngày <b id="nd"></b><div id="dg"></div></div></div>
@@ -354,40 +354,45 @@ forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
-/* ===== Fit viewport: uu tien hien thi tron chieu doc, giu dung ti le ===== */
+/* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
 function fit(){
  var w=window.innerWidth||document.documentElement.clientWidth,
      h=window.innerHeight||document.documentElement.clientHeight,
-     a=$("app"),landscape=w>h;
+     a=$("app"),clk=$("clk"),landscape=w>h;
  if(!w||!h)return;
- /* Giao dien doc/man hinh hep: giu nguyen hoan toan cach bo tri responsive hien tai. */
+ /* Thiet bi man hinh hep: giu nguyen CSS responsive hien co, khong ap transform. */
  if(w<=800){
    a.style.webkitTransform="none";a.style.transform="none";
    document.documentElement.style.height="auto";document.body.style.height="auto";
    document.documentElement.style.overflowY="auto";document.body.style.overflowY="auto";
    return;
  }
- /* Giao dien ngang: danh 20px phia tren cho status bar, sau do scale dong nhat
-    theo chieu doc de hien thi het noi dung trong mot khung hinh, khong meo ti le.
-    Neu ti le man hinh rong hon 4:3, can giua app va de hai ben tu dieu chinh. */
- if(landscape){
+ /* iPad mini nam ngang: giu dung cach tran vien hai ben da hoat dong.
+    Chi tru 20px phia tren cho status bar; khong gioi han scaleX bang chieu cao.
+    Thu nhe truc doc de vua phan con lai, bu rieng dong ho de mat van tron. */
+ var isIPadMiniLandscape=(landscape && w>=900 && w<=1200 && h>=600 && h<=900);
+ if(isIPadMiniLandscape){
    var statusSpace=20;
-   var availableH=Math.max(1,h-statusSpace);
-   var scale=Math.min(w/1024,availableH/768);
-   var left=Math.max(0,(w-1024*scale)/2);
-   var t="translate("+left+"px,"+statusSpace+"px) scale("+scale+")";
+   var scaleX=w/1024;             // luon phu het chieu rong viewport
+   var scaleY=(h-statusSpace)/768; // vua chieu cao con lai sau status bar
+   var t="translate(0px,"+statusSpace+"px) scale("+scaleX+","+scaleY+")";
    a.style.position="absolute";a.style.left="0";a.style.top="0";
    a.style.width="1024px";a.style.height="768px";
    a.style.webkitTransformOrigin="0 0";a.style.transformOrigin="0 0";
    a.style.webkitTransform=t;a.style.transform=t;
+   if(clk){
+     var clockY=scaleX/scaleY;
+     clk.style.webkitTransformOrigin="50% 50%";clk.style.transformOrigin="50% 50%";
+     clk.style.webkitTransform="scale(1,"+clockY+")";clk.style.transform="scale(1,"+clockY+")";
+   }
    document.documentElement.style.width="100%";document.body.style.width="100%";
    document.documentElement.style.height="100%";document.body.style.height="100%";
    document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";
    return;
  }
- /* Man hinh rong dang doc: giu nguyen cach fit truoc day. */
+ /* Cac man hinh rong khac: giu cach fit cu, khong thay doi bo cuc. */
  var scale=w/1024, scaledH=768*scale;
- var top=Math.max(0,(h-scaledH)/2);
+ var top=landscape?0:Math.max(0,(h-scaledH)/2);
  var transform="translate(0px,"+top+"px) scale("+scale+")";
  a.style.webkitTransform=transform;a.style.transform=transform;
  document.documentElement.style.height="100%";document.body.style.height="100%";
