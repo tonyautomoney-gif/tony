@@ -39,7 +39,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 .t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
 .t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
 .t i svg{display:block;width:44px;height:44px;margin:5px auto}
-.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:14px}.t b{display:block;font-size:22px}.t em{display:block;font-style:normal;font-size:13px;color:#9dffb0}
+.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:15px;font-weight:600;color:#e6f4ff}.t b{display:block;font-size:24px;line-height:29px;font-weight:800;text-shadow:0 1px 5px rgba(0,20,70,.35)}.t em{display:block;font-style:normal;font-size:14px;font-weight:700;color:#bfffc9;line-height:18px}
+/* Làm nổi bật hai chỉ số môi trường */
+#uv,#aq{display:inline-block;min-width:42px;padding:2px 9px;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24)}
+#uv.metric-low,#aq.metric-good{color:#baffc9;background:rgba(32,190,112,.22);border-color:rgba(126,255,184,.6)}
+#uv.metric-moderate,#aq.metric-moderate{color:#fff0a8;background:rgba(224,177,35,.23);border-color:rgba(255,224,110,.65)}
+#uv.metric-high,#aq.metric-sensitive{color:#ffd29b;background:rgba(239,130,35,.24);border-color:rgba(255,190,110,.65)}
+#uv.metric-very-high,#aq.metric-unhealthy{color:#ffb2b2;background:rgba(229,65,65,.25);border-color:rgba(255,150,150,.65)}
+#uv.metric-extreme,#aq.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
+#aq.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
 .t2{float:left;width:242px;height:74px;padding:10px 4px}
 .t2 i{float:left;display:block;width:54px;height:58px;margin-right:9px;font-style:normal}
 .t2 i svg{display:block;width:50px;height:50px;margin:3px auto}
@@ -48,15 +56,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06267a;color:#fff;f
 #fl{position:absolute;left:7px;top:43px;width:496px}
 .f{float:left;width:82px;height:246px;text-align:center;padding:0 1px;border-right:1px solid rgba(190,225,255,.22);overflow:hidden}
 .f:last-child{border-right:0}
-.f u{display:block;text-decoration:none;font-size:18px;line-height:22px;font-weight:700;color:#f5fbff;letter-spacing:.1px;white-space:nowrap}
-.f .fdate{font-size:16px;line-height:20px;margin-top:3px;color:#e0f0ff;font-weight:600}
+.f u{display:block;text-decoration:none;font-size:19px;line-height:23px;font-weight:800;color:#ffffff;letter-spacing:.1px;white-space:nowrap;text-shadow:0 1px 4px rgba(0,20,70,.45)}
+.f .fdate{font-size:17px;line-height:21px;margin-top:3px;color:#ffffff;font-weight:700;text-shadow:0 1px 4px rgba(0,20,70,.35)}
 .f span{display:block;height:80px;margin:2px 0 1px;white-space:nowrap}
 .f span svg{display:block;width:74px;height:74px;margin:0 auto;overflow:visible}
 .f b{display:block;font-size:17px;line-height:21px;font-weight:700;letter-spacing:-.2px;margin:1px 0 5px;color:#fff;white-space:nowrap}
-.f .fmeta{font-size:14px;line-height:17px;color:#e4f3ff;white-space:normal;overflow-wrap:anywhere;margin-top:2px}
-.f .fmeta strong{color:#8fe5ff;font-size:14px;font-weight:800}
-.f .flevel{font-size:12px;line-height:15px;color:#c8e2ff;white-space:normal;min-height:15px;overflow-wrap:anywhere}
-.f .flevel.missing{color:#ffe39a;font-size:11px}
+.f .fmeta{font-size:15px;line-height:19px;color:#f1f8ff;white-space:normal;overflow-wrap:anywhere;margin-top:3px;font-weight:700}
+.f .fmeta strong{display:inline-block;color:#ffffff;font-size:18px;line-height:20px;font-weight:900;padding:0 5px;border-radius:8px;background:rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,20,70,.4)}
+.f .flevel{font-size:14px;line-height:17px;color:#e8f5ff;white-space:normal;min-height:17px;overflow-wrap:anywhere;font-weight:700}
+.f .flevel.missing{color:#ffe39a;font-size:12px}
+.f .fmeta strong.metric-low,.f .fmeta strong.metric-good{color:#baffc9;background:rgba(32,190,112,.28)}
+.f .fmeta strong.metric-moderate{color:#fff0a8;background:rgba(224,177,35,.28)}
+.f .fmeta strong.metric-high,.f .fmeta strong.metric-sensitive{color:#ffd29b;background:rgba(239,130,35,.3)}
+.f .fmeta strong.metric-very-high,.f .fmeta strong.metric-unhealthy{color:#ffb2b2;background:rgba(229,65,65,.3)}
+.f .fmeta strong.metric-extreme,.f .fmeta strong.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.32)}
+.f .fmeta strong.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.38)}
 </style></head><body>
 <div id="app">
 
@@ -219,6 +233,8 @@ function aqiForDay(date){
 }
 function aqiLabel(v){return v<=50?'Tốt':v<=100?'Trung bình':v<=150?'Kém':v<=200?'Xấu':v<=300?'Rất xấu':'Nguy hại'}
 function uvLabel(v){return v<=2?'Thấp':v<=5?'Vừa':v<=7?'Cao':v<=10?'Rất cao':'Cực cao'}
+function uvClass(v){return v<=2?'metric-low':v<=5?'metric-moderate':v<=7?'metric-high':v<=10?'metric-very-high':'metric-extreme'}
+function aqiClass(v){return v<=50?'metric-good':v<=100?'metric-moderate':v<=150?'metric-sensitive':v<=200?'metric-unhealthy':v<=300?'metric-very-unhealthy':'metric-hazardous'}
 function drawForecast(){
  if(!forecastDaily)return;
  var y=forecastDaily,o='';
@@ -228,7 +244,7 @@ function drawForecast(){
   var aq=aqiForDay(y.time[i]);
   var uvText=uv===null?"Chưa có":""+uvLabel(uv);
   var aqText=aq===null?"Chưa có":""+aqiLabel(aq);
-  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div><div class='fmeta'>AQI <strong>"+(aq===null?'—':aq)+"</strong></div><div class='flevel"+(aq===null?' missing':'')+"'>"+aqText+"</div></div>";
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong class='"+(uv===null?'':uvClass(uv))+"'>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div><div class='fmeta'>AQI <strong class='"+(aq===null?'':aqiClass(aq))+"'>"+(aq===null?'—':aq)+"</strong></div><div class='flevel"+(aq===null?' missing':'')+"'>"+aqText+"</div></div>";
  }
  $('fl').innerHTML=o;
 }
@@ -242,11 +258,11 @@ $("hu").textContent=R(c.relative_humidity_2m);
 $("wd").textContent=R(c.wind_speed_10m);$("wdr").textContent=DIR[R(c.wind_direction_10m/45)%8];
 $("rn").textContent=y.precipitation_probability_max[0];
 $("fl2").textContent=R(c.apparent_temperature);$("ps").textContent=R(c.surface_pressure);
-var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uvl").textContent=u<=2?"Thấp":u<=5?"Vừa":u<=7?"Cao":u<=10?"Rất cao":"Cực cao";
+var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uv").className=uvClass(u);$("uvl").textContent=uvLabel(u);
 $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
 forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
-get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aql").textContent=aqiLabel(a);drawForecast()}})}
+get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
 
 /* ===== Co giãn vừa màn hình ===== */
 function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1024,h/768),t="translate("+(w-1024*s)/2+"px,"+(h-768*s)/2+"px) scale("+s+")",a=$("app");a.style.webkitTransform=t;a.style.transform=t}
