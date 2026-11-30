@@ -370,7 +370,7 @@ var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uv").className=uvClass(u);$(
 $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
 forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
-get(A,function(d){if(d){airData=d;showPM25FromOtherSchema(d)}if(d&&d.current){var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
+get(A,function(d){if(d){airData=d;showPM25FromOtherSchema(d,3)}if(d&&d.current){var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
 var pm25HasValue=false,pm25SourceRank=0;
 function paintPM25(value,rank){
  if(value===null||value===undefined||value==="")return false;
@@ -384,10 +384,11 @@ function paintPM25(value,rank){
  pm25HasValue=true;pm25SourceRank=rank;
  return true;
 }
-function showPM25(d){
+function showPM25(d,rank){
  if(!d)return false;
+ rank=rank||1;
  /* Du lieu current uu tien; CAMS Global co do phan giai thoi gian 3 gio. */
- if(d.current&&d.current.pm2_5!==undefined&&paintPM25(d.current.pm2_5,1))return true;
+ if(d.current&&d.current.pm2_5!==undefined&&paintPM25(d.current.pm2_5,rank))return true;
  var arr=d.hourly&&d.hourly.pm2_5,times=d.hourly&&d.hourly.time;
  if(!arr||!times||!arr.length||!times.length)return false;
  var now=hn(),best=null,bestDelta=Infinity;
@@ -400,18 +401,19 @@ function showPM25(d){
   var delta=Math.abs(ts-now.getTime());
   if(delta<bestDelta){bestDelta=delta;best=v;}
  }
- if(best!==null&&bestDelta<=4*60*60*1000)return paintPM25(best,1);
+ if(best!==null&&bestDelta<=4*60*60*1000)return paintPM25(best,rank);
  return false;
 }
-function showPM25FromOtherSchema(d){
+function showPM25FromOtherSchema(d,rank){
  if(!d)return false;
- if(d.current&&d.current.pm2_5!==undefined&&paintPM25(d.current.pm2_5,1))return true;
- if(d.current&&d.current.pm25!==undefined&&paintPM25(d.current.pm25,1))return true;
- if(d.pm2_5!==undefined&&paintPM25(d.pm2_5,1))return true;
- if(d.list&&d.list[0]&&d.list[0].components&&d.list[0].components.pm2_5!==undefined&&paintPM25(d.list[0].components.pm2_5,1))return true;
- if(d.data&&d.data.iaqi&&d.data.iaqi.pm25&&d.data.iaqi.pm25.v!==undefined&&paintPM25(d.data.iaqi.pm25.v,1))return true;
- if(d.hourly&&d.hourly.pm2_5&&d.hourly.time)return showPM25(d);
- if(d.hourly&&d.hourly.pm25&&d.hourly.time){d.hourly.pm2_5=d.hourly.pm25;return showPM25(d);}
+ rank=rank||1;
+ if(d.current&&d.current.pm2_5!==undefined&&paintPM25(d.current.pm2_5,rank))return true;
+ if(d.current&&d.current.pm25!==undefined&&paintPM25(d.current.pm25,rank))return true;
+ if(d.pm2_5!==undefined&&paintPM25(d.pm2_5,rank))return true;
+ if(d.list&&d.list[0]&&d.list[0].components&&d.list[0].components.pm2_5!==undefined&&paintPM25(d.list[0].components.pm2_5,rank))return true;
+ if(d.data&&d.data.iaqi&&d.data.iaqi.pm25&&d.data.iaqi.pm25.v!==undefined&&paintPM25(d.data.iaqi.pm25.v,rank))return true;
+ if(d.hourly&&d.hourly.pm2_5&&d.hourly.time)return showPM25(d,rank);
+ if(d.hourly&&d.hourly.pm25&&d.hourly.time){d.hourly.pm2_5=d.hourly.pm25;return showPM25(d,rank);}
  return false;
 }
 function sensorTimeFresh(row){
