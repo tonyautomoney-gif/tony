@@ -46,7 +46,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 .t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
 .t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
 .t i svg{display:block;width:44px;height:44px;margin:5px auto}
-.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:15px;font-weight:600;color:#e6f4ff}.t b{display:block;font-size:24px;line-height:29px;font-weight:800;text-shadow:0 1px 5px rgba(0,20,70,.35)}.t em{display:block;font-style:normal;font-size:14px;font-weight:700;color:#bfffc9;line-height:18px}
+.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:15px;font-weight:600;color:#e6f4ff}#pm25tile small{white-space:nowrap;font-size:14px;letter-spacing:-.15px}.t b{display:block;font-size:24px;line-height:29px;font-weight:800;text-shadow:0 1px 5px rgba(0,20,70,.35)}.t em{display:block;font-style:normal;font-size:14px;font-weight:700;color:#bfffc9;line-height:18px}
 /* Làm nổi bật hai chỉ số môi trường */
 #uv,#aq{display:inline-block;min-width:42px;padding:2px 9px;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24)}
 #uv.metric-low,#aq.metric-good{color:#baffc9;background:rgba(32,190,112,.22);border-color:rgba(126,255,184,.6)}
@@ -182,7 +182,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="thermo"></i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
 <div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
-<div class="t"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b><em id="pm25status">Đang cập nhật</em></div></div>
+<div class="t" id="pm25tile"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 - µg/m³</small><b id="pm25">--</b></div></div>
 <div class="t2 sunrise-tile"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
 <div class="t2"><i data-icon="pressure"></i><div class="t2copy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
@@ -196,7 +196,7 @@ var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
 /* Lay chuoi gio qua CAMS, bao gom ca gio qua va gio du bao de iOS cu co the chon moc gan nhat. */
-var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&past_days=1&forecast_days=1&timezone=Asia%2FBangkok&domains=cams_global";
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&past_days=2&forecast_days=2&timezone=Asia%2FBangkok&domains=auto";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
@@ -364,30 +364,26 @@ forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
 function showPM25(d){
- var pm=null;
- if(d&&d.current&&d.current.pm2_5!==null&&d.current.pm2_5!==undefined){var cv=Number(d.current.pm2_5);if(isFinite(cv)&&cv>=0)pm=cv}
  var arr=d&&d.hourly&&d.hourly.pm2_5,times=d&&d.hourly&&d.hourly.time;
- if(pm===null&&arr&&times){
-  var now=hn(),best=Infinity,idx=-1;
-  for(var j=0;j<times.length;j++){
-   if(arr[j]===null||arr[j]===undefined)continue;
-   var stamp=String(times[j]),datePart=stamp.substring(0,10),timePart=stamp.substring(11,16).split(':');
-   var yy=+datePart.substring(0,4),mm=+datePart.substring(5,7)-1,dd=+datePart.substring(8,10);
-   var ts=new Date(yy,mm,dd,+(timePart[0]||0),+(timePart[1]||0)).getTime();
-   var delta=Math.abs(ts-now.getTime());
-   if(delta<best){best=delta;idx=j}
-  }
-  /* Chap nhan moc gio gan nhat trong vong 3 tieng, phu hop du lieu CAMS cap nhat theo gio. */
-  if(idx>=0&&best<=10800000){var v=Number(arr[idx]);if(isFinite(v)&&v>=0)pm=v}
+ if(!arr||!times||!arr.length||!times.length)return false;
+ var now=hn(),today=now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate());
+ var bestToday=null,bestTodayDelta=Infinity,bestRecent=null,bestRecentTs=-Infinity;
+ for(var j=0;j<Math.min(arr.length,times.length);j++){
+  if(arr[j]===null||arr[j]===undefined||arr[j]==="")continue;
+  var v=Number(arr[j]);if(!isFinite(v)||v<0)continue;
+  var stamp=String(times[j]),datePart=stamp.substring(0,10),timePart=stamp.substring(11,16).split(':');
+  var yy=+datePart.substring(0,4),mm=+datePart.substring(5,7)-1,dd=+datePart.substring(8,10);
+  var ts=new Date(yy,mm,dd,+(timePart[0]||0),+(timePart[1]||0)).getTime();
+  if(datePart===today){var delta=Math.abs(ts-now.getTime());if(delta<bestTodayDelta){bestTodayDelta=delta;bestToday=v}}
+  if(ts<=now.getTime()&&ts>bestRecentTs){bestRecentTs=ts;bestRecent=v}
  }
- if(pm!==null){$("pm25").textContent=pm.toFixed(1);$("pm25status").textContent="µg/m³ · CAMS";return true}
- return false;
+ /* Ưu tiên số liệu trong ngày; nếu CAMS chưa có dữ liệu hôm nay thì dùng mốc gần nhất trong 24 giờ qua. */
+ var pm=bestToday!==null?bestToday:(bestRecent!==null&&now.getTime()-bestRecentTs<=86400000?bestRecent:null);
+ if(pm===null)return false;
+ $("pm25").textContent=pm.toFixed(1);
+ return true;
 }
-$("pm25status").textContent="Đang lấy dữ liệu CAMS…";
-get(P,function(d){
- if(showPM25(d))return;
- $("pm25status").textContent="API chưa có số liệu giờ này";
-});}
+get(P,function(d){showPM25(d)});}
 
 /* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
 function fit(){
