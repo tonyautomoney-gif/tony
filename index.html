@@ -46,7 +46,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 .t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
 .t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
 .t i svg{display:block;width:44px;height:44px;margin:5px auto}
-.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:15px;font-weight:600;color:#e6f4ff}#pm25tile small{white-space:nowrap;font-size:14px;letter-spacing:-.15px}#pm25{font-size:24px;min-width:58px;text-align:center}.t b{display:block;font-size:24px;line-height:29px;font-weight:800;text-shadow:0 1px 5px rgba(0,20,70,.35)}.t em{display:block;font-style:normal;font-size:14px;font-weight:700;color:#bfffc9;line-height:18px}
+.tcopy{display:block;overflow:hidden;padding-top:1px}.t2copy{display:block;overflow:hidden;padding-top:2px}#humidityIcon{display:inline-block;width:22px;height:22px;vertical-align:middle}#humidityIcon svg{display:block;width:22px;height:22px}.t small{display:block;font-size:15px;font-weight:600;color:#e6f4ff}#pm25tile small{white-space:nowrap;font-size:15px;letter-spacing:0}#pm25{font-size:24px;min-width:42px;text-align:center}.t b{display:block;font-size:24px;line-height:29px;font-weight:800;text-shadow:0 1px 5px rgba(0,20,70,.35)}.t em{display:block;font-style:normal;font-size:14px;font-weight:700;color:#bfffc9;line-height:18px}
 /* Làm nổi bật hai chỉ số môi trường */
 #uv,#aq,#pm25{display:inline-block;min-width:42px;padding:2px 9px;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24)}
 #uv.metric-low,#aq.metric-good,#pm25.metric-good{color:#baffc9;background:rgba(32,190,112,.22);border-color:rgba(126,255,184,.6)}
@@ -183,7 +183,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="thermo"></i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
 <div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
-<div class="t" id="pm25tile"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 - µg/m³</small><b id="pm25">--</b><em id="pm25label">Đang tải...</em></div></div>
+<div class="t" id="pm25tile"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 - µg/m³</small><b id="pm25">--</b><em id="pm25label">Đang tải</em></div></div>
 <div class="t2 sunrise-tile"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
 <div class="t2"><i data-icon="pressure"></i><div class="t2copy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
@@ -196,10 +196,10 @@ var NS="http://www.w3.org/2000/svg";
 var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
-/* CAMS Global: lay ca 2 ngay qua va 2 ngay toi, tranh chi co forecast ma thieu moc hien tai. */
-var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&timezone=Asia%2FBangkok";
-/* Du phong tu dong chon mien CAMS neu Global gap loi. */
-var P2="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&timezone=Asia%2FBangkok&forecast_days=1";
+/* PM2.5 dung endpoint CAMS auto, lay ca moc hien tai va chuoi theo gio. */
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&past_days=1&forecast_days=1&timezone=Asia%2FBangkok&domains=auto&cell_selection=nearest";
+/* Du phong CAMS Global, van dung XHR GET don gian de tuong thich Safari cu. */
+var P2="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&past_days=1&forecast_days=1&timezone=Asia%2FBangkok&domains=cams_global&cell_selection=nearest";
 /* Cam bien cong dong Sensor.Community, ban kinh 20 km quanh toa do Ha Noi. */
 var SC="https://data.sensor.community/airrohr/v1/filter/area="+LAT+","+LON+",20";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
@@ -406,9 +406,12 @@ function showPM25(d){
 function showPM25FromOtherSchema(d){
  if(!d)return false;
  if(d.current&&d.current.pm2_5!==undefined&&paintPM25(d.current.pm2_5,1))return true;
+ if(d.current&&d.current.pm25!==undefined&&paintPM25(d.current.pm25,1))return true;
+ if(d.pm2_5!==undefined&&paintPM25(d.pm2_5,1))return true;
  if(d.list&&d.list[0]&&d.list[0].components&&d.list[0].components.pm2_5!==undefined&&paintPM25(d.list[0].components.pm2_5,1))return true;
  if(d.data&&d.data.iaqi&&d.data.iaqi.pm25&&d.data.iaqi.pm25.v!==undefined&&paintPM25(d.data.iaqi.pm25.v,1))return true;
  if(d.hourly&&d.hourly.pm2_5&&d.hourly.time)return showPM25(d);
+ if(d.hourly&&d.hourly.pm25&&d.hourly.time){d.hourly.pm2_5=d.hourly.pm25;return showPM25(d);}
  return false;
 }
 function sensorTimeFresh(row){
@@ -441,7 +444,7 @@ function showSensorCommunityPM25(data){
  if(nearest){paintPM25(nearest.value,2);return true;}
  return false;
 }
-/* Goi song song hai nguon. CAMS la nen; cam bien moi va gan nhat co uu tien cao hon. */
+/* CAMS va cam bien la nguon du phong; tep noi bo A da duoc doc cung luc cap nhat AQI. */
 get(P,function(d){if(!showPM25(d)){get(P2,function(d2){if(!showPM25(d2)&&!pm25HasValue){$("pm25label").textContent="Chưa có dữ liệu";}});}});
 get(SC,function(d){showSensorCommunityPM25(d)});
 }
