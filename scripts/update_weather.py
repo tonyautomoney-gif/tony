@@ -28,21 +28,23 @@ def write_json(path, data):
             os.unlink(tmp)
 
 forecast_url = (BASE + "?latitude=%s&longitude=%s&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=Asia%%2FBangkok&forecast_days=6" % (LAT, LON))
-air_url = (AIR + "?latitude=%s&longitude=%s&current=us_aqi&hourly=us_aqi&timezone=Asia%%2FBangkok&forecast_days=7" % (LAT, LON))
+air_url = (AIR + "?latitude=%s&longitude=%s&current=us_aqi,pm2_5&hourly=us_aqi,pm2_5&timezone=Asia%%2FBangkok&forecast_days=7" % (LAT, LON))
 forecast = fetch(forecast_url)
 air = fetch(air_url)
 if not forecast.get("current") or not forecast.get("daily"):
     raise RuntimeError("Forecast response is incomplete")
-if not air.get("current") or not air.get("hourly") or "us_aqi" not in air["hourly"] or "time" not in air["hourly"]:
+if not air.get("current") or not air.get("hourly") or "time" not in air["hourly"]:
     raise RuntimeError("Air-quality forecast response is incomplete")
-if len(air["hourly"]["time"]) != len(air["hourly"]["us_aqi"]):
-    raise RuntimeError("Air-quality forecast timestamps and AQI values do not match")
+for variable in ("us_aqi", "pm2_5"):
+    if variable not in air["current"] or variable not in air["hourly"]:
+        raise RuntimeError("Air-quality response is missing %s" % variable)
+    if len(air["hourly"]["time"]) != len(air["hourly"][variable]):
+        raise RuntimeError("Air-quality timestamps and %s values do not match" % variable)
 write_json("data/forecast.json", forecast)
 write_json("data/air-quality.json", air)
-# Report actual AQI date coverage. The API parameter permits up to 7 days,
-# but the underlying atmospheric model may publish fewer forecast days.
-aq_dates = sorted({str(t)[:10] for t, v in zip(air["hourly"]["time"], air["hourly"]["us_aqi"]) if v is not None})
-print("Weather and UV updated successfully")
-print("AQI forecast dates actually returned (%d): %s" % (len(aq_dates), ", ".join(aq_dates) if aq_dates else "none"))
-if len(aq_dates) < 6:
-    print("NOTICE: The provider returned fewer than 6 AQI forecast dates; later days will display as unavailable rather than fabricated.")
+# Report coverage independently so missing values are visible in Actions logs.
+for variable, label in (("us_aqi", "AQI"), ("pm2_5", "PM2.5")):
+    dates = sorted({str(t)[:10] for t, v in zip(air["hourly"]["time"], air["hourly"][variable]) if v is not None})
+    print("%s forecast dates actually returned (%d): %s" % (label, len(dates), ", ".join(dates) if dates else "none"))
+print("Current AQI: %s | Current PM2.5: %s ug/m3" % (air["current"].get("us_aqi"), air["current"].get("pm2_5")))
+print("Weather, UV, AQI and PM2.5 data updated successfully")
