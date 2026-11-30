@@ -56,8 +56,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #uv.metric-extreme,#aq.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
 #aq.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
 .t2{float:left;width:33.333%;height:74px;padding:10px 4px;overflow:hidden}
-#pm25tile i{width:48px;margin-right:5px}
-#pm25tile i svg{width:42px;height:42px}
 .t2 i{float:left;display:block;width:48px;height:58px;margin-right:5px;font-style:normal}
 .t2 i svg{display:block;width:46px;height:46px;margin:2px auto}
 .t2 small{display:block;font-size:13px;white-space:nowrap}
@@ -180,9 +178,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="thermo"></i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
 <div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
-<div class="t"><i data-icon="pressure"></i><div class="tcopy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
+<div class="t"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b><em id="pm25status">Đang cập nhật</em></div></div>
 <div class="t2"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
-<div class="t2" id="pm25tile"><i data-icon="pm25"></i><div class="t2copy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b></div></div>
+<div class="t2"><i data-icon="pressure"></i><div class="t2copy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
 </div></div>
 
@@ -360,19 +358,26 @@ $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0
 forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
-get(P,function(d){
+function showPM25(d){
  var pm=null;
- if(d&&d.current&&d.current.pm2_5!=null)pm=Number(d.current.pm2_5);
+ if(d&&d.current&&d.current.pm2_5!==null&&d.current.pm2_5!==undefined)pm=Number(d.current.pm2_5);
  if((pm===null||!isFinite(pm)||pm<0)&&d&&d.hourly&&d.hourly.time&&d.hourly.pm2_5){
   var now=hn(),best=Infinity,idx=-1;
   for(var j=0;j<d.hourly.time.length;j++){
-   if(d.hourly.pm2_5[j]==null)continue;
-   var ts=new Date(d.hourly.time[j]+":00").getTime(),delta=Math.abs(ts-now.getTime());
+   if(d.hourly.pm2_5[j]===null||d.hourly.pm2_5[j]===undefined)continue;
+   var z=String(d.hourly.time[j]).split(/[T :]/),ts=new Date(+z[0].substring(0,4),+z[0].substring(5,7)-1,+z[0].substring(8,10),+(z[1]||0),+(z[2]||0)).getTime();
+   var delta=Math.abs(ts-now.getTime());
    if(delta<best){best=delta;idx=j}
   }
   if(idx>=0&&best<=5400000)pm=Number(d.hourly.pm2_5[idx]);
  }
- if(pm!==null&&isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1)}
+ if(pm!==null&&isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1);$("pm25status").textContent="µg/m³ · CAMS";return true}
+ return false;
+}
+get(P,function(d){
+ if(showPM25(d))return;
+ var fallback="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&forecast_days=2&timezone=Asia%2FBangkok";
+ get(fallback,function(d2){if(!showPM25(d2))$("pm25status").textContent="Chưa nhận được dữ liệu"});
 });}
 
 /* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
