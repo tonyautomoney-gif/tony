@@ -41,7 +41,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 .td{background:rgba(120,190,255,.35);border:2px solid #fff;border-radius:10px}
 #ci{position:absolute;left:10px;right:10px;top:362px;text-align:left;font-size:14px;line-height:20px;border-top:1px solid rgba(150,210,255,.5);padding-top:6px}
 #dg{font-size:13px;color:#ffe28a}
-#det{left:3px;top:432px;width:505px;height:332px;text-align:left;border-radius:18px}
+#det{left:3px;top:435px;width:505px;height:329px;text-align:left;border-radius:18px}
 #tl{position:absolute;left:10px;top:38px;width:485px}
 .t{float:left;width:161px;height:88px;padding:10px 4px;border-bottom:1px solid rgba(150,210,255,.3)}
 .t i{float:left;display:block;width:48px;height:58px;margin-right:7px;font-style:normal}
@@ -56,10 +56,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #uv.metric-extreme,#aq.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
 #aq.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
 .t2{float:left;width:242px;height:74px;padding:10px 4px}
+#pm25tile{position:absolute;left:324px;top:176px;width:161px;height:74px;padding:10px 4px;overflow:hidden}
+#pm25tile i{width:42px;margin-right:5px}
+#pm25tile i svg{width:38px;height:38px}
+#pm25tile small{font-size:13px;white-space:nowrap}
+#pm25tile b{font-size:23px;line-height:26px;white-space:nowrap}
 .t2 i{float:left;display:block;width:54px;height:58px;margin-right:9px;font-style:normal}
 .t2 i svg{display:block;width:50px;height:50px;margin:3px auto}
 .t2 small{display:block;font-size:14px}.t2 b{display:block;font-size:26px}
-#fc{left:511px;top:432px;width:510px;height:332px;border-radius:18px}
+#fc{left:511px;top:435px;width:510px;height:329px;border-radius:18px}
 #fl{position:absolute;left:7px;top:43px;width:496px}
 .f{float:left;width:82px;height:246px;text-align:center;padding:0 1px;border-right:1px solid rgba(190,225,255,.22);overflow:hidden}
 .f:last-child{border-right:0}
@@ -100,6 +105,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
  #ci{left:8px;right:8px;font-size:13px}
  #det{height:304px;min-width:0}
  #tl{left:2%;width:96%}
+ .t2{width:33.333%}
+ #pm25tile{left:66.666%;top:176px;width:33.333%;height:74px;padding:4px 2px}
+ #pm25tile i{width:34px;height:42px;margin-right:3px}
+ #pm25tile i svg{width:30px;height:30px;margin:5px auto}
+ #pm25tile small{font-size:11px}
+ #pm25tile b{font-size:18px;line-height:22px}
  .t{width:33.333%;padding-left:2px;padding-right:2px}
  .t2{width:50%}
  #fc{height:320px;min-width:0;overflow:hidden}
@@ -130,6 +141,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
  #cg b{font-size:20px}
  #det{height:330px}
  #tl{top:40px;left:2%;width:96%;}
+ .t2{width:33.333%}
+ #pm25tile{left:66.666%;top:176px;width:33.333%;height:74px;padding:7px 3px}
+ #pm25tile i{width:42px;height:48px;margin-right:4px}
+ #pm25tile i svg{width:36px;height:36px}
+ #pm25tile small{font-size:12px}
+ #pm25tile b{font-size:20px;line-height:24px}
  .t{width:33.333%;height:88px;padding:9px 2px}
  .t i{width:34px;height:48px;margin-right:3px}
  .t i svg{width:32px;height:32px;margin:7px auto}
@@ -179,6 +196,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="pressure"></i><div class="tcopy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
+<div class="t2" id="pm25tile"><i data-icon="leaf"></i><div class="t2copy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b></div></div>
 </div></div>
 
 <div class="p" id="fc"><div class="ti">📆 Dự báo 6 ngày tới</div><div id="fl"></div></div>
@@ -188,6 +206,7 @@ var NS="http://www.w3.org/2000/svg";
 var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude=21.0285&longitude=105.8542&current=pm2_5&timezone=Asia%2FBangkok";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
@@ -352,7 +371,8 @@ var u=R(y.uv_index_max[0]);$("uv").textContent=u;$("uv").className=uvClass(u);$(
 $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0].substring(11,16);
 forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
-get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}})}
+get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
+get(P,function(d){if(d&&d.current&&d.current.pm2_5!=null){var pm=Number(d.current.pm2_5);if(isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1)}}})}
 
 /* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
 function fit(){
