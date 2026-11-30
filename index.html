@@ -55,6 +55,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #uv.metric-very-high,#aq.metric-unhealthy,#pm25.metric-unhealthy{color:#ffb2b2;background:rgba(229,65,65,.25);border-color:rgba(255,150,150,.65)}
 #uv.metric-extreme,#aq.metric-very-unhealthy,#pm25.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
 #aq.metric-hazardous,#pm25.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
+#pm25label.metric-good{color:#baffc9}#pm25label.metric-moderate{color:#fff0a8}#pm25label.metric-high{color:#ffd29b}#pm25label.metric-unhealthy{color:#ffb2b2}#pm25label.metric-very-unhealthy{color:#f0c5ff}#pm25label.metric-hazardous{color:#ffd0e6}
 .t2{float:left;width:33.333%;height:74px;padding:10px 4px;overflow:hidden}
 /* Tach hang gio mat troi khoi luoi 6 chi so, tranh float chen vao khu duoi */
 .t2.sunrise-tile{clear:both}
@@ -182,7 +183,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="thermo"></i><div class="tcopy"><small>Cảm giác như</small><b><span id="fl2">--</span>°C</b></div></div>
 <div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
-<div class="t" id="pm25tile"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 - µg/m³</small><b id="pm25">--</b></div></div>
+<div class="t" id="pm25tile"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 - µg/m³</small><b id="pm25">--</b><em id="pm25label">Đang tải...</em></div></div>
 <div class="t2 sunrise-tile"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
 <div class="t2"><i data-icon="pressure"></i><div class="t2copy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
@@ -196,9 +197,9 @@ var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
 /* CAMS Global: lay ca 2 ngay qua va 2 ngay toi, tranh chi co forecast ma thieu moc hien tai. */
-var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&past_days=2&forecast_days=2&timezone=Asia%2FBangkok&domains=cams_global&cell_selection=nearest";
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&timezone=Asia%2FBangkok";
 /* Du phong tu dong chon mien CAMS neu Global gap loi. */
-var P2="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&past_days=2&forecast_days=2&timezone=Asia%2FBangkok&domains=auto&cell_selection=nearest";
+var P2="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&timezone=Asia%2FBangkok&forecast_days=1";
 /* Cam bien cong dong Sensor.Community, ban kinh 20 km quanh toa do Ha Noi. */
 var SC="https://data.sensor.community/airrohr/v1/filter/area="+LAT+","+LON+",20";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
@@ -324,7 +325,7 @@ function setStaticIcons(){
 
 /* ===== Thời tiết ===== */
 function wx(c){if(c===0)return[0,"Trời quang"];if(c===1)return[1,"Ít mây"];if(c===2)return[2,"Có mây"];if(c===3)return[3,"Nhiều mây"];if(c<50)return[45,"Sương mù"];if(c<60)return[55,"Mưa phùn"];if(c<70)return[65,"Có mưa"];if(c<80)return[75,"Tuyết"];if(c<90)return[85,"Mưa rào"];return[95,"Giông bão"]}
-function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}try{x.open("GET",u,true);x.timeout=20000;x.onreadystatechange=function(){if(x.readyState===4){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}};x.onerror=function(){end(null)};x.ontimeout=function(){end(null)};x.send()}catch(e){end(null)}}
+function get(u,cb){var x=new XMLHttpRequest(),done=false;function end(d){if(done)return;done=true;cb(d)}function parse(){var d=null;if(x.status>=200&&x.status<300){try{d=JSON.parse(x.responseText)}catch(e){}}end(d)}try{x.open("GET",u,true);try{x.timeout=25000}catch(te){}x.onreadystatechange=function(){if(x.readyState===4)parse()};try{x.onload=parse}catch(le){}try{x.onerror=function(){end(null)}}catch(ee){}try{x.ontimeout=function(){end(null)}}catch(tt){}x.send()}catch(e){end(null)}}
 function R(v){return Math.round(v)}
 var forecastDaily=null,airData=null;
 function aqiForDay(date){
@@ -341,6 +342,7 @@ function uvClass(v){return v<=2?'metric-low':v<=5?'metric-moderate':v<=7?'metric
 function aqiClass(v){return v<=50?'metric-good':v<=100?'metric-moderate':v<=150?'metric-sensitive':v<=200?'metric-unhealthy':v<=300?'metric-very-unhealthy':'metric-hazardous'}
 /* Mau PM2.5 theo cac bac nong do tham chieu AQI Hoa Ky (µg/m³). */
 function pm25Class(v){return v<=9?'metric-good':v<=35.4?'metric-moderate':v<=55.4?'metric-high':v<=125.4?'metric-unhealthy':v<=225.4?'metric-very-unhealthy':'metric-hazardous'}
+function pm25Label(v){return v<=9?'Tốt':v<=35.4?'Trung bình':v<=55.4?'Kém':v<=125.4?'Xấu':v<=225.4?'Rất xấu':'Nguy hại'}
 function drawForecast(){
  if(!forecastDaily)return;
  var y=forecastDaily,o='';
@@ -377,6 +379,8 @@ function paintPM25(value,rank){
  if(pm25HasValue&&rank<pm25SourceRank)return true;
  $("pm25").textContent=v.toFixed(1);
  $("pm25").className=pm25Class(v);
+ $("pm25label").textContent=pm25Label(v);
+ $("pm25label").className=pm25Class(v);
  pm25HasValue=true;pm25SourceRank=rank;
  return true;
 }
@@ -438,7 +442,7 @@ function showSensorCommunityPM25(data){
  return false;
 }
 /* Goi song song hai nguon. CAMS la nen; cam bien moi va gan nhat co uu tien cao hon. */
-get(P,function(d){if(!showPM25(d)){get(P2,function(d2){showPM25(d2)});}});
+get(P,function(d){if(!showPM25(d)){get(P2,function(d2){if(!showPM25(d2)&&!pm25HasValue){$("pm25label").textContent="Chưa có dữ liệu";}});}});
 get(SC,function(d){showSensorCommunityPM25(d)});
 }
 
