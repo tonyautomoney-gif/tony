@@ -56,6 +56,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #uv.metric-extreme,#aq.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
 #aq.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
 .t2{float:left;width:33.333%;height:74px;padding:10px 4px;overflow:hidden}
+/* Tach hang gio mat troi khoi luoi 6 chi so, tranh float chen vao khu duoi */
+.t2.sunrise-tile{clear:both}
+#ps{font-size:19px;letter-spacing:-.4px}
+#tl:after{content:"";display:block;clear:both}
 .t2 i{float:left;display:block;width:48px;height:58px;margin-right:5px;font-style:normal}
 .t2 i svg{display:block;width:46px;height:46px;margin:2px auto}
 .t2 small{display:block;font-size:13px;white-space:nowrap}
@@ -179,7 +183,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="uv"></i><div class="tcopy"><small>Chỉ số UV</small><b id="uv">--</b><em id="uvl"></em></div></div>
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
 <div class="t"><i data-icon="pm25"></i><div class="tcopy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b><em id="pm25status">Đang cập nhật</em></div></div>
-<div class="t2"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
+<div class="t2 sunrise-tile"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
 <div class="t2"><i data-icon="pressure"></i><div class="t2copy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
 </div></div>
@@ -191,7 +195,8 @@ var NS="http://www.w3.org/2000/svg";
 var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
-var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&forecast_days=1&timezone=Asia%2FBangkok";
+/* Lay chuoi gio qua CAMS, bao gom ca gio qua va gio du bao de iOS cu co the chon moc gan nhat. */
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&past_days=1&forecast_days=1&timezone=Asia%2FBangkok&domains=cams_global";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
@@ -360,24 +365,28 @@ var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
 function showPM25(d){
  var pm=null;
- if(d&&d.current&&d.current.pm2_5!==null&&d.current.pm2_5!==undefined)pm=Number(d.current.pm2_5);
- if((pm===null||!isFinite(pm)||pm<0)&&d&&d.hourly&&d.hourly.time&&d.hourly.pm2_5){
+ if(d&&d.current&&d.current.pm2_5!==null&&d.current.pm2_5!==undefined){var cv=Number(d.current.pm2_5);if(isFinite(cv)&&cv>=0)pm=cv}
+ var arr=d&&d.hourly&&d.hourly.pm2_5,times=d&&d.hourly&&d.hourly.time;
+ if(pm===null&&arr&&times){
   var now=hn(),best=Infinity,idx=-1;
-  for(var j=0;j<d.hourly.time.length;j++){
-   if(d.hourly.pm2_5[j]===null||d.hourly.pm2_5[j]===undefined)continue;
-   var z=String(d.hourly.time[j]).split(/[T :]/),ts=new Date(+z[0].substring(0,4),+z[0].substring(5,7)-1,+z[0].substring(8,10),+(z[1]||0),+(z[2]||0)).getTime();
+  for(var j=0;j<times.length;j++){
+   if(arr[j]===null||arr[j]===undefined)continue;
+   var stamp=String(times[j]),datePart=stamp.substring(0,10),timePart=stamp.substring(11,16).split(':');
+   var yy=+datePart.substring(0,4),mm=+datePart.substring(5,7)-1,dd=+datePart.substring(8,10);
+   var ts=new Date(yy,mm,dd,+(timePart[0]||0),+(timePart[1]||0)).getTime();
    var delta=Math.abs(ts-now.getTime());
    if(delta<best){best=delta;idx=j}
   }
-  if(idx>=0&&best<=5400000)pm=Number(d.hourly.pm2_5[idx]);
+  /* Chap nhan moc gio gan nhat trong vong 3 tieng, phu hop du lieu CAMS cap nhat theo gio. */
+  if(idx>=0&&best<=10800000){var v=Number(arr[idx]);if(isFinite(v)&&v>=0)pm=v}
  }
- if(pm!==null&&isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1);$("pm25status").textContent="µg/m³ · CAMS";return true}
+ if(pm!==null){$("pm25").textContent=pm.toFixed(1);$("pm25status").textContent="µg/m³ · CAMS";return true}
  return false;
 }
+$("pm25status").textContent="Đang lấy dữ liệu CAMS…";
 get(P,function(d){
  if(showPM25(d))return;
- var fallback="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&hourly=pm2_5&forecast_days=2&timezone=Asia%2FBangkok";
- get(fallback,function(d2){if(!showPM25(d2))$("pm25status").textContent="Chưa nhận được dữ liệu"});
+ $("pm25status").textContent="API chưa có số liệu giờ này";
 });}
 
 /* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
