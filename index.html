@@ -55,15 +55,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 #uv.metric-very-high,#aq.metric-unhealthy{color:#ffb2b2;background:rgba(229,65,65,.25);border-color:rgba(255,150,150,.65)}
 #uv.metric-extreme,#aq.metric-very-unhealthy{color:#f0c5ff;background:rgba(151,73,198,.27);border-color:rgba(220,165,255,.7)}
 #aq.metric-hazardous{color:#ffd0e6;background:rgba(142,35,91,.32);border-color:rgba(255,155,200,.7)}
-.t2{float:left;width:242px;height:74px;padding:10px 4px}
-#pm25tile{position:absolute;left:324px;top:176px;width:161px;height:74px;padding:10px 4px;overflow:hidden}
-#pm25tile i{width:42px;margin-right:5px}
-#pm25tile i svg{width:38px;height:38px}
-#pm25tile small{font-size:13px;white-space:nowrap}
-#pm25tile b{font-size:23px;line-height:26px;white-space:nowrap}
-.t2 i{float:left;display:block;width:54px;height:58px;margin-right:9px;font-style:normal}
-.t2 i svg{display:block;width:50px;height:50px;margin:3px auto}
-.t2 small{display:block;font-size:14px}.t2 b{display:block;font-size:26px}
+.t2{float:left;width:33.333%;height:74px;padding:10px 4px;overflow:hidden}
+#pm25tile i{width:48px;margin-right:5px}
+#pm25tile i svg{width:42px;height:42px}
+.t2 i{float:left;display:block;width:48px;height:58px;margin-right:5px;font-style:normal}
+.t2 i svg{display:block;width:46px;height:46px;margin:2px auto}
+.t2 small{display:block;font-size:13px;white-space:nowrap}
+.t2 b{display:block;font-size:25px;line-height:29px;white-space:nowrap}
 #fc{left:511px;top:435px;width:510px;height:329px;border-radius:18px}
 #fl{position:absolute;left:7px;top:43px;width:496px}
 .f{float:left;width:82px;height:246px;text-align:center;padding:0 1px;border-right:1px solid rgba(190,225,255,.22);overflow:hidden}
@@ -106,13 +104,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
  #det{height:304px;min-width:0}
  #tl{left:2%;width:96%}
  .t2{width:33.333%}
- #pm25tile{left:66.666%;top:176px;width:33.333%;height:74px;padding:4px 2px}
- #pm25tile i{width:34px;height:42px;margin-right:3px}
- #pm25tile i svg{width:30px;height:30px;margin:5px auto}
- #pm25tile small{font-size:11px}
- #pm25tile b{font-size:18px;line-height:22px}
  .t{width:33.333%;padding-left:2px;padding-right:2px}
- .t2{width:50%}
  #fc{height:320px;min-width:0;overflow:hidden}
  #fl{left:0;right:0;top:43px;width:100%;height:260px;display:-webkit-flex;display:flex;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
  .f{-webkit-flex:0 0 16.666%;flex:0 0 16.666%;width:16.666%;min-width:0;height:250px;padding:0 2px}
@@ -142,11 +134,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
  #det{height:330px}
  #tl{top:40px;left:2%;width:96%;}
  .t2{width:33.333%}
- #pm25tile{left:66.666%;top:176px;width:33.333%;height:74px;padding:7px 3px}
- #pm25tile i{width:42px;height:48px;margin-right:4px}
- #pm25tile i svg{width:36px;height:36px}
- #pm25tile small{font-size:12px}
- #pm25tile b{font-size:20px;line-height:24px}
  .t{width:33.333%;height:88px;padding:9px 2px}
  .t i{width:34px;height:48px;margin-right:3px}
  .t i svg{width:32px;height:32px;margin:7px auto}
@@ -195,8 +182,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 <div class="t"><i data-icon="leaf"></i><div class="tcopy"><small>AQI</small><b id="aq">--</b><em id="aql"></em></div></div>
 <div class="t"><i data-icon="pressure"></i><div class="tcopy"><small>Áp suất</small><b><span id="ps">--</span> hPa</b></div></div>
 <div class="t2"><i data-icon="sunrise"></i><div class="t2copy"><small>Mặt trời mọc</small><b id="sr">--:--</b></div></div>
+<div class="t2" id="pm25tile"><i data-icon="pm25"></i><div class="t2copy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b></div></div>
 <div class="t2"><i data-icon="sunset"></i><div class="t2copy"><small>Mặt trời lặn</small><b id="ss">--:--</b></div></div>
-<div class="t2" id="pm25tile"><i data-icon="leaf"></i><div class="t2copy"><small>PM2.5 · µg/m³</small><b id="pm25">--</b></div></div>
 </div></div>
 
 <div class="p" id="fc"><div class="ti">📆 Dự báo 6 ngày tới</div><div id="fl"></div></div>
@@ -206,7 +193,7 @@ var NS="http://www.w3.org/2000/svg";
 var LAT=21.0285,LON=105.8542;
 var W="./data/forecast.json";
 var A="./data/air-quality.json";
-var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude=21.0285&longitude=105.8542&current=pm2_5&timezone=Asia%2FBangkok";
+var P="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+LAT+"&longitude="+LON+"&current=pm2_5&hourly=pm2_5&forecast_days=1&timezone=Asia%2FBangkok";
 var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 var CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 var GH=[[0,1,3,6,8,9],[2,3,5,8,10,11],[0,1,4,5,7,10],[0,2,3,6,7,9],[2,4,5,8,9,11],[1,4,6,7,10,11]];
@@ -296,6 +283,7 @@ function detailIcon(name,size){
  else if(name==='thermo')s='<path d="M27 37V13a8 8 0 0 1 16 0v24a14 14 0 1 1-16 0z"/><path stroke="'+y+'" d="M35 20v28"/><circle cx="35" cy="49" r="5" fill="'+y+'" stroke="'+y+'"/>';
  else if(name==='uv')s='<circle cx="32" cy="32" r="11" stroke="'+y+'"/><path stroke="'+y+'" d="M32 5v8m0 38v8M5 32h8m38 0h8M13 13l6 6m26 26 6 6m0-38-6 6M19 45l-6 6"/>';
  else if(name==='leaf')s='<path d="M52 10C29 10 12 19 12 38c0 9 7 15 16 15 19 0 24-22 24-43z"/><path stroke="'+y+'" d="M13 53c8-13 18-21 32-30M27 40l-1-12m10 5 12 1"/>';
+ else if(name==='pm25')s='<path d="M7 22h18m-12 9h28m-34 9h17" stroke="'+b+'"/><circle cx="34" cy="16" r="4" fill="'+y+'" stroke="'+y+'"/><circle cx="48" cy="27" r="3" fill="'+y+'" stroke="'+y+'"/><circle cx="30" cy="47" r="3.5" fill="'+y+'" stroke="'+y+'"/><circle cx="49" cy="48" r="2.5" fill="'+b+'" stroke="'+b+'"/><circle cx="19" cy="13" r="2.5" fill="'+b+'" stroke="'+b+'"/>';
  else if(name==='pressure')s='<circle cx="32" cy="34" r="22"/><path d="M17 39a16 16 0 0 1 30 0M32 34l12-10" stroke="'+y+'"/><circle cx="32" cy="34" r="3" fill="'+y+'" stroke="'+y+'"/>';
  else if(name==='sunrise')s='<path stroke="'+y+'" d="M8 43h48M13 53h38M32 7v13m-18-5 9 9m27-9-9 9M8 30l9 3m39-3-9 3"/><path d="M17 43a15 15 0 0 1 30 0" stroke="'+y+'"/>';
  else if(name==='sunset')s='<path stroke="'+y+'" d="M8 43h48M13 53h38M32 7v13m-18 5 9 9m27-9-9 9M8 30l9-3m39 3-9-3"/><path d="M17 43a15 15 0 0 0 30 0" stroke="'+y+'"/>';
@@ -372,7 +360,20 @@ $("sr").textContent=y.sunrise[0].substring(11,16);$("ss").textContent=y.sunset[0
 forecastDaily=y;drawForecast();
 var n=hn();$("upd").textContent=p2(n.getHours())+":"+p2(n.getMinutes())});
 get(A,function(d){if(d&&d.current){airData=d;var a=R(d.current.us_aqi);$("aq").textContent=a;$("aq").className=aqiClass(a);$("aql").textContent=aqiLabel(a);drawForecast()}});
-get(P,function(d){if(d&&d.current&&d.current.pm2_5!=null){var pm=Number(d.current.pm2_5);if(isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1)}}})}
+get(P,function(d){
+ var pm=null;
+ if(d&&d.current&&d.current.pm2_5!=null)pm=Number(d.current.pm2_5);
+ if((pm===null||!isFinite(pm)||pm<0)&&d&&d.hourly&&d.hourly.time&&d.hourly.pm2_5){
+  var now=hn(),best=Infinity,idx=-1;
+  for(var j=0;j<d.hourly.time.length;j++){
+   if(d.hourly.pm2_5[j]==null)continue;
+   var ts=new Date(d.hourly.time[j]+":00").getTime(),delta=Math.abs(ts-now.getTime());
+   if(delta<best){best=delta;idx=j}
+  }
+  if(idx>=0&&best<=5400000)pm=Number(d.hourly.pm2_5[idx]);
+ }
+ if(pm!==null&&isFinite(pm)&&pm>=0){$("pm25").textContent=pm.toFixed(1)}
+});}
 
 /* ===== Fit viewport: giu nguyen chieu rong da tran vien, chi danh vung status bar ===== */
 function fit(){
