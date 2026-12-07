@@ -78,6 +78,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
 .f .fmeta strong{display:inline-block;color:#ffffff;font-size:18px;line-height:20px;font-weight:900;padding:0 5px;border-radius:8px;background:rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,20,70,.4)}
 .f .flevel{font-size:14px;line-height:17px;color:#e8f5ff;white-space:normal;min-height:17px;overflow-wrap:anywhere;font-weight:700}
 .f .flevel.missing{color:#ffe39a;font-size:12px}
+.f .rain-value{display:inline-block;color:#fff;font-size:18px;line-height:20px;font-weight:900;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,20,70,.4)}
 .f .fmeta strong.metric-low,.f .fmeta strong.metric-good{color:#baffc9;background:rgba(32,190,112,.28)}
 .f .fmeta strong.metric-moderate{color:#fff0a8;background:rgba(224,177,35,.28)}
 .f .fmeta strong.metric-high,.f .fmeta strong.metric-sensitive{color:#ffd29b;background:rgba(239,130,35,.3)}
@@ -421,9 +422,8 @@ function drawForecast(){
   var p=y.time[i].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
   var rain=y.precipitation_probability_max&&y.precipitation_probability_max[i]!=null?R(y.precipitation_probability_max[i]):null;
   var uv=y.uv_index_max&&y.uv_index_max[i]!=null?R(y.uv_index_max[i]):null;
-  var rainText=rain===null?"Chưa có":"Khả năng mưa";
   var uvText=uv===null?"Chưa có":""+uvLabel(uv);
-  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>Mưa <strong>"+(rain===null?'—':rain+'%')+"</strong></div><div class='flevel"+(rain===null?' missing':'')+"'>"+rainText+"</div><div class='fmeta'>UV <strong class='"+(uv===null?'':uvClass(uv))+"'>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div></div>";
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>Dự mưa</div><div class='flevel"+(rain===null?' missing':'')+"'><strong class='rain-value'>"+(rain===null?'—':rain+'%')+"</strong></div><div class='fmeta'>UV <strong class='"+(uv===null?'':uvClass(uv))+"'>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div></div>";
  }
  $('fl').innerHTML=o;
 }
