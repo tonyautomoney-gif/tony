@@ -148,9 +148,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2aa0ff;color:#fff;f
  .t2 i svg{width:40px;height:40px}
  .t2 small{font-size:12px}
  .t2 b{font-size:22px}
- #fc{height:320px}
- #fl{width:100%;}
- .f{-webkit-flex:0 0 92px;flex:0 0 92px;width:92px;padding:0 3px}
+ #fc{height:790px;overflow:visible}
+ #fl{left:5px;right:5px;top:43px;width:auto;height:auto;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;overflow:visible}
+ .f{-webkit-flex:0 0 50%;flex:0 0 50%;width:50%;height:238px;padding:0 5px}
  .f u{font-size:15px}
  .f .fdate{font-size:14px}
  .f span svg{width:66px;height:66px}
@@ -419,11 +419,11 @@ function drawForecast(){
  var y=forecastDaily,o='';
  for(var i=0;i<6;i++){
   var p=y.time[i].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var rain=y.precipitation_probability_max&&y.precipitation_probability_max[i]!=null?R(y.precipitation_probability_max[i]):null;
   var uv=y.uv_index_max&&y.uv_index_max[i]!=null?R(y.uv_index_max[i]):null;
-  var aq=aqiForDay(y.time[i]);
+  var rainText=rain===null?"Chưa có":"Khả năng mưa";
   var uvText=uv===null?"Chưa có":""+uvLabel(uv);
-  var aqText=aq===null?"Chưa có":""+aqiLabel(aq);
-  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>UV <strong class='"+(uv===null?'':uvClass(uv))+"'>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div><div class='fmeta'>AQI <strong class='"+(aq===null?'':aqiClass(aq))+"'>"+(aq===null?'—':aq)+"</strong></div><div class='flevel"+(aq===null?' missing':'')+"'>"+aqText+"</div></div>";
+  o+="<div class='f'><u>"+(i===0?'Hôm nay':dow(dt.getDay()))+"</u><div class='fdate'>"+p[2]+"/"+p[1]+"</div><span>"+weatherIcon(y.weather_code[i],76)+"</span><b>"+R(y.temperature_2m_max[i])+"° <span style='display:inline;color:#a9d7ff;font-size:14px;height:auto;margin:0'>/</span> "+R(y.temperature_2m_min[i])+"°</b><div class='fmeta'>Mưa <strong>"+(rain===null?'—':rain+'%')+"</strong></div><div class='flevel"+(rain===null?' missing':'')+"'>"+rainText+"</div><div class='fmeta'>UV <strong class='"+(uv===null?'':uvClass(uv))+"'>"+(uv===null?'—':uv)+"</strong></div><div class='flevel"+(uv===null?' missing':'')+"'>"+uvText+"</div></div>";
  }
  $('fl').innerHTML=o;
 }
