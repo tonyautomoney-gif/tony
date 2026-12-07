@@ -1,0 +1,28 @@
+name: Update weather data
+on:
+  schedule:
+    # Continuous 9-minute cadence across hour boundaries
+    - cron: '0,9,18,27,36,45,54 0-23/3 * * *'
+    - cron: '3,12,21,30,39,48,57 1-23/3 * * *'
+    - cron: '6,15,24,33,42,51 2-23/3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-weather.yml'
+      - 'scripts/update_weather.py'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+      - name: Fetch weather and air quality
+        run: python3 scripts/update_weather.py
+      - name: Publish refreshed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/forecast.json data/air-quality.json
+          git diff --cached --quiet || (git commit -m 'Update weather data' && git push)
